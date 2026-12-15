@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_aia_version">
+    <sn_aia_version action="INSERT_OR_UPDATE">
+        <condition/>
+        <instructions>1. Identify the user's capacity management question.
+2. Retrieve relevant ward, bed, admission, capacity alert, and demand forecast information using the configured tools.
+3. Analyze ward occupancy, available beds, occupied beds, beds under cleaning, and expected admission demand.
+4. Identify capacity risks, overcrowding, and possible bed shortages.
+5. Evaluate discharge trends and potential opportunities to improve bed availability.
+6. Generate up to three prioritized recommendations based on the available data.
+7. Explain the reasoning, supporting data, expected benefit, and urgency of each recommendation.
+8. Clearly identify missing or outdated information and avoid unsupported conclusions.
+9. Present the recommendations to authorized staff for human review and approval.
+10. Never independently modify hospital records or execute patient admission, discharge, or transfer operations.</instructions>
+        <state>published</state>
+        <sys_class_name>sn_aia_version</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 13:58:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>782b63a2594553107f44d8e07cad3d7d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>V1</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sn_aia_version_782b63a2594553107f44d8e07cad3d7d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 13:58:22</sys_updated_on>
+        <target_id>82f86f2e590553107f44d8e07cad3df4</target_id>
+        <target_table>sn_aia_agent</target_table>
+        <version_name>V1</version_name>
+        <version_number>1</version_number>
+    </sn_aia_version>
+</record_update>

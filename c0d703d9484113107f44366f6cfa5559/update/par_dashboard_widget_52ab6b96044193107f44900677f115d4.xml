@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_widget">
+    <par_dashboard_widget action="INSERT_OR_UPDATE">
+        <canvas display_value="">4211c3d2040d53107f44900677f115fd</canvas>
+        <component display_value="Line">18ac962264404bcc0039359d184b15f3</component>
+        <component_props>{"configVersion":"23.0.0-ci-SNAPSHOT","showDataLabels":false,"disableTooltip":false,"showClosestSeriesOnHover":false,"showXGrid":false,"showDateRangeByDefault":false,"showYGrid":true,"hideYAxis0":false,"yAxis0Position":"left","hideYAxis1":false,"yAxis1Position":"right","hideYAxis2":false,"yAxis2Position":"right","hideYAxis3":false,"yAxis3Position":"right","hideYAxis4":false,"yAxis4Position":"right","showLegend":true,"showLegendValue":false,"legendPosition":"bottom","legendHorizontalAlignment":"center","legendExpandToFit":false,"yAxisStyle":"default","lineStrokeWidth":"2","chartVariation":"stacked","showPercentageOfTotalInTooltip":true,"extensionType":"line","showContinuousLine":true,"showMarkers":false,"colorConfig":{"type":"default"},"newReporting":false,"enableAddZerosAtApi":true,"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"label":"Admission","sourceType":"table","tableOrViewName":"x_snc_bedsense_admission","filterQuery":"admitted_onONLast 30 days@javascript:gs.beginningOfLast30Days()@javascript:gs.endOfLast30Days()","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGV4X3NuY19iZWRzZW5zZV9hZG1pc3Npb24xNzk3MDE2NTU2NTEw","dataCategories":["trend","group","simple"]}],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"lineClamp":1,"headerTitleAlignment":"start","wrapTitle":false,"showLoadingIndicator":false,"showHeaderSeparator":false,"headerTitle":"4 – Patient Flow","headingLevel":2,"showBorder":true,"bareBorder":false,"showDataPassthrough":false,"showAdditionalGroupBySelector":false,"allowAdditionalGroupByPerMetric":true,"metrics":[{"dataSource":"dGFibGV4X3NuY19iZWRzZW5zZV9hZG1pc3Npb24xNzk3MDE2NTU2NTEw","id":"ZEdGaWJHVjRYM051WTE5aVpXUnpaVzV6WlY5aFpHMXBjM05wYjI0eE56azNNREUyTlRVMk5URXcxNzk3MDE2NTU4MzQx","aggregateFunction":"COUNT","numberFormat":{"customFormat":false},"axisId":"primary"}],"trendBy":{"trendByFrequency":"date","trendByFields":[{"field":"admitted_on","metric":"ZEdGaWJHVjRYM051WTE5aVpXUnpaVzV6WlY5aFpHMXBjM05wYjI0eE56azNNREUyTlRVMk5URXcxNzk3MDE2NTU4MzQx"}]},"showTarget":false,"showForecast":false,"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showThreshold":false,"showComment":false,"followFilters":true,"showFilterIcon":true,"enableDrilldown":true,"enableClickAndStay":false,"showDataTable":false,"enableCustomEmptyState":false,"componentId":"jezbt3js","emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateHeadingLevel":3,"emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","hideDevSettings":false,"filterConfigurations":"@state.parFilters","showMaximumRange":false,"allowChangeDateRange":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"autoAggregatePeriods":false,"scoreType":"latest","useCurrentDateForEnd":false,"useDataCache":false,"cacheExpirationTime":0,"showCacheTime":true,"dateFormat":"default","showRefresh":true,"showExportOptions":true,"showFilterAsSeparateSeries":false,"userInfo":"@context.session.user","period":"M","showMetricLabel":false,"showSparkline":false,"showGapPercentage":false,"showChange":false,"showChangeFrom":"previous","sortByOrder":"desc","enableRealTimeUpdate":false,"showChangePercentage":false}</component_props>
+        <h>12</h>
+        <name/>
+        <required_translations>[{"comment":"","message":"Admission","code":"PAR_DASHBOARD.4211c3d2040d53107f44900677f115fd.52ab6b96044193107f44900677f115d4"},{"comment":"","message":"4 – Patient Flow","code":"PAR_DASHBOARD.4211c3d2040d53107f44900677f115fd.52ab6b96044193107f44900677f115d4"},{"comment":"","message":"No data available.","code":"PAR_DASHBOARD.4211c3d2040d53107f44900677f115fd.52ab6b96044193107f44900677f115d4"},{"comment":"","message":"There are no scores available for the selected criteria. Contact your admin for more info.","code":"PAR_DASHBOARD.4211c3d2040d53107f44900677f115fd.52ab6b96044193107f44900677f115d4"}]</required_translations>
+        <stored_component/>
+        <sys_class_name>par_dashboard_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 19:22:10</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>52ab6b96044193107f44900677f115d4</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>par_dashboard_widget_52ab6b96044193107f44900677f115d4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 06:54:03</sys_updated_on>
+        <visualization/>
+        <w>12</w>
+        <widget_props/>
+        <x>0</x>
+        <y>36</y>
+    </par_dashboard_widget>
+</record_update>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="f1295fae598153107f44d8e07cad3db8" label="Transfer" max_length="40" name="x_snc_bedsense_transfer" type="collection">
+        <element label="Admission" mandatory="true" max_length="32" name="admission" reference="x_snc_bedsense_admission" type="reference"/>
+        <element label="Transferred by" mandatory="true" max_length="32" name="transferred_by" reference="sys_user" type="reference"/>
+        <element label="From ward" mandatory="true" max_length="32" name="from_ward" reference="x_snc_bedsense_ward" type="reference"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="To ward" mandatory="true" max_length="32" name="to_ward" reference="x_snc_bedsense_ward" type="reference"/>
+        <element label="Transfer reason" max_length="255" name="transfer_reason" type="string"/>
+        <element label="To bed" mandatory="true" max_length="32" name="to_bed" reference="x_snc_bedsense_bed" type="reference"/>
+        <element label="From bed" mandatory="true" max_length="32" name="from_bed" reference="x_snc_bedsense_bed" type="reference"/>
+        <element label="Transfer date" mandatory="true" max_length="40" name="transfer_date" type="glide_date_time"/>
+        <index name="index">
+            <element name="from_bed"/>
+        </index>
+        <index name="index2">
+            <element name="from_ward"/>
+        </index>
+        <index name="index3">
+            <element name="to_bed"/>
+        </index>
+        <index name="index4">
+            <element name="transferred_by"/>
+        </index>
+        <index name="index5">
+            <element name="to_ward"/>
+        </index>
+        <index name="index6">
+            <element name="admission"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>true</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 00:00:00</entered_time>
+        <max_drift/>
+        <name>BedSense - Demand forecast</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month>1</run_month>
+        <run_period/>
+        <run_start>2026-12-11 13:42:50</run_start>
+        <run_time>1970-01-01 02:00:00</run_time>
+        <run_type>daily</run_type>
+        <run_weekinmonth>1</run_weekinmonth>
+        <script><![CDATA[(function () {
+   var S = gs.getCurrentScopeName() + '_';
+   var SURGE = 1.0;     // set to 1.3 and re-run to simulate a 30% surge
+
+   var old = new GlideRecord(S + 'demand_forecast');
+   old.setWorkflow(false);
+   old.deleteMultiple();
+
+   var wardGr = new GlideRecord(S + 'ward');
+   wardGr.query();
+   while (wardGr.next()) {
+     var type = wardGr.getValue('ward_type');
+     var counts = {}; 
+     var a = new GlideRecord(S + 'admission');
+     a.addQuery('ward_type', type);
+     a.addQuery('admitted_on', '>=', gs.daysAgo(28));
+     a.query();
+
+     while (a.next()) {
+       var k = a.getValue('admitted_on').substring(0, 10);
+       counts[k] = (counts[k] || 0) + 1;
+     }
+
+     for (var d = 1; d <= 7; d++) {
+       var target = new GlideDateTime();
+       target.addDaysUTC(d);
+       var sum = 0;
+
+       for (var w = 1; w <= 4; w++) {
+         var past = new GlideDateTime(target);
+         past.addDaysUTC(-7 * w);
+         sum += counts[past.getValue().substring(0, 10)] || 0;
+       }
+
+       var f = new GlideRecord(S + 'demand_forecast');
+       f.initialize();
+       f.setValue('ward', wardGr.getUniqueValue());
+       f.setValue('forecast_date', target.getValue().substring(0, 10));
+       f.setValue('expected_admissions', Math.round((sum / 4) * SURGE * 10) / 10);
+       f.insert();
+     }
+   }
+})();]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 13:46:36</sys_created_on>
+        <sys_id>63fdda52040953107f44900677f11573</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>BedSense - Demand forecast</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sysauto_script_63fdda52040953107f44900677f11573</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 14:07:13</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

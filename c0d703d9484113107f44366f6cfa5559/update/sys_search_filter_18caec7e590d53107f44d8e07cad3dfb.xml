@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_search_filter">
+    <sys_search_filter action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <ais_search_source display_value="Now Assist Panel QnA">02f1e0ef7f0452102bddc1836c8665ab</ais_search_source>
+        <label>Knowledge</label>
+        <name>Now Assist Panel QnA</name>
+        <order>200</order>
+        <search_context_config display_value="Now Assist Panel - Platform (default)">80a4472477703110569156391e5a9965</search_context_config>
+        <sys_class_name>sys_search_filter</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 18:36:19</sys_created_on>
+        <sys_id>18caec7e590d53107f44d8e07cad3dfb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Now Assist Panel QnA</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_search_filter_18caec7e590d53107f44d8e07cad3dfb</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 18:36:19</sys_updated_on>
+    </sys_search_filter>
+</record_update>

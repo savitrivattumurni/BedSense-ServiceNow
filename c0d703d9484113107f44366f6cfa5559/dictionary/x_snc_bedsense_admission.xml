@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="eee1631948c913107f44366f6cfa55e8" label="Admission" max_length="40" name="x_snc_bedsense_admission" type="collection">
+        <element label="Minutes to place" max_length="40" name="minutes_to_place" type="integer"/>
+        <element label="Likely discharge in 24h" max_length="40" name="likely_discharge_24h" type="boolean"/>
+        <element label="Patient name" mandatory="true" max_length="100" name="patient_name" type="string"/>
+        <element label="Needs isolation" max_length="40" name="needs_isolation" type="boolean"/>
+        <element label="Override reason" max_length="255" name="override_reason" type="string"/>
+        <element label="Discharged on" max_length="40" name="discharged_on" type="glide_date_time"/>
+        <element label="Age" mandatory="true" max_length="40" name="age" type="integer"/>
+        <element choice="3" default="medium" label="Urgency" max_length="40" name="urgency" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="medium" value="medium"/>
+                <element inactive_on_update="false" label="low" value="low"/>
+                <element inactive_on_update="false" label="high" value="high"/>
+                <element inactive_on_update="false" label="critical" value="critical"/>
+            </choice>
+        </element>
+        <element choice="1" label="Ward needed" max_length="40" name="ward_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="general" value="general"/>
+                <element inactive_on_update="false" label="pediatrics" value="pediatrics"/>
+                <element inactive_on_update="false" label="isolation" value="isolation"/>
+                <element inactive_on_update="false" label="icu" value="icu"/>
+                <element inactive_on_update="false" label="cardiac" value="cardiac"/>
+            </choice>
+        </element>
+        <element label="Assigned bed" max_length="32" name="assigned_bed" reference="x_snc_bedsense_bed" type="reference"/>
+        <element default="javascript:getNextObjNumberPadded();" display="true" dynamic_default_value="fdcb83a85f220100a9ad2572f2b4773c" label="Number" max_length="40" name="number" type="string" use_dynamic_default="true"/>
+        <element choice="1" default="new" label="State" max_length="40" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Discharged" sequence="2" value="discharged"/>
+                <element inactive_on_update="false" label="New" sequence="0" value="new"/>
+                <element inactive_on_update="false" label="Admitted" sequence="1" value="admitted"/>
+                <element inactive_on_update="false" label="Bed suggested" sequence="200" value="bed_suggested"/>
+            </choice>
+        </element>
+        <element label="AI suggestions" max_length="1000" name="suggestion_summary" type="string"/>
+        <element label="Admitted on" max_length="40" name="admitted_on" type="glide_date_time"/>
+        <element default="0" label="Transfer count" max_length="40" name="transfer_count" type="integer"/>
+        <element default="3" label="Expected stay (days)" max_length="40" name="expected_stay_days" type="integer"/>
+        <element label="Discharge ordered" max_length="40" name="discharge_ordered" type="boolean"/>
+        <index name="index">
+            <element name="assigned_bed"/>
+        </index>
+    </element>
+</database>

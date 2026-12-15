@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_number">
+    <sys_number action="INSERT_OR_UPDATE">
+        <category display_value="" name="x_snc_bedsense_admission">x_snc_bedsense_admission</category>
+        <maximum_digits>7</maximum_digits>
+        <number>1</number>
+        <prefix>ADM</prefix>
+        <sys_class_name>sys_number</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 12:13:03</sys_created_on>
+        <sys_id>8b16b7a558cd13107f44f23d4530915f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>ADM</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_number_8b16b7a558cd13107f44f23d4530915f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 12:13:03</sys_updated_on>
+    </sys_number>
+</record_update>

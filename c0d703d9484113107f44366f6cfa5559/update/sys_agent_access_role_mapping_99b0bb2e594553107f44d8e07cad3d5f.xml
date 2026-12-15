@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_agent_access_role_mapping">
+    <sys_agent_access_role_mapping action="INSERT_OR_UPDATE">
+        <agent_access_config display_value="82f86f2e590553107f44d8e07cad3df4">51b07b2e594553107f44d8e07cad3dc5</agent_access_config>
+        <role display_value="admin" name="admin">2831a114c611228501d4ea6c309d626d</role>
+        <sys_class_name>sys_agent_access_role_mapping</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 14:22:43</sys_created_on>
+        <sys_id>99b0bb2e594553107f44d8e07cad3d5f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>82f86f2e590553107f44d8e07cad3df4.admin</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_agent_access_role_mapping_99b0bb2e594553107f44d8e07cad3d5f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 14:22:43</sys_updated_on>
+    </sys_agent_access_role_mapping>
+</record_update>

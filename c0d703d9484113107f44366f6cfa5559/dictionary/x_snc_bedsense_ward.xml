@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="9ee9cfd5488113107f44366f6cfa5594" label="Ward" max_length="40" name="x_snc_bedsense_ward" type="collection">
+        <element label="Occupancy percentage" max_length="40" name="occupancy_pct" type="integer"/>
+        <element choice="1" label="Ward Type" max_length="40" name="ward_type" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Cardiac" sequence="3" value="cardiac"/>
+                <element inactive_on_update="false" label="ICU" sequence="1" value="icu"/>
+                <element inactive_on_update="false" label="Pediatrics" sequence="4" value="pediatrics"/>
+                <element inactive_on_update="false" label="General" sequence="0" value="general"/>
+                <element inactive_on_update="false" label="Isolation" sequence="2" value="isolation"/>
+            </choice>
+        </element>
+        <element label="Over threshold" max_length="40" name="over_threshold" type="boolean"/>
+        <element label="Occupied beds" max_length="40" name="occupied_beds" type="integer"/>
+        <element label="Total beds" max_length="40" name="total_beds" type="integer"/>
+        <element default="80" label="Threshold %" max_length="40" name="threshold_pct" type="integer"/>
+        <element display="true" label="Name" max_length="100" name="name" type="string"/>
+    </element>
+</database>

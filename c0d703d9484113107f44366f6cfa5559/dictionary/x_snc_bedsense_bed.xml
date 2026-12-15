@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="7fa59b9d488513107f44366f6cfa556d" label="Bed" max_length="40" name="x_snc_bedsense_bed" type="collection">
+        <element label="Isolation capable" max_length="40" name="isolation_capable" type="boolean"/>
+        <element label="Bed number" max_length="40" name="bed_number" type="string"/>
+        <element label="Ward" max_length="32" name="ward" reference="x_snc_bedsense_ward" type="reference"/>
+        <element choice="1" default="available" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Reserved" sequence="400" value="reserved"/>
+                <element inactive_on_update="false" label="Cleaning" sequence="2" value="cleaning"/>
+                <element inactive_on_update="false" label="Occupied" sequence="1" value="occupied"/>
+                <element inactive_on_update="false" label="Available" sequence="0" value="available"/>
+            </choice>
+        </element>
+        <element label="Near nursing station" max_length="40" name="near_station" type="boolean"/>
+        <index name="index">
+            <element name="ward"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_choice action="INSERT_OR_UPDATE" field="ward_type" table="x_snc_bedsense_admission" version="3">
+        <sys_choice_set action="INSERT_OR_UPDATE">
+            <element>ward_type</element>
+            <name>x_snc_bedsense_admission</name>
+            <sys_class_name>sys_choice_set</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 17:18:55</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>ward_type</sys_name>
+            <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+            <sys_update_name>sys_choice_x_snc_bedsense_admission_ward_type</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 17:18:55</sys_updated_on>
+        </sys_choice_set>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>ward_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>cardiac</label>
+            <language>en</language>
+            <name>x_snc_bedsense_admission</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 17:18:55</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 17:18:55</sys_updated_on>
+            <value>cardiac</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>ward_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>general</label>
+            <language>en</language>
+            <name>x_snc_bedsense_admission</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 17:18:55</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 17:18:55</sys_updated_on>
+            <value>general</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>ward_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>icu</label>
+            <language>en</language>
+            <name>x_snc_bedsense_admission</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 17:18:55</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 17:18:55</sys_updated_on>
+            <value>icu</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>ward_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>isolation</label>
+            <language>en</language>
+            <name>x_snc_bedsense_admission</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 17:18:55</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 17:18:55</sys_updated_on>
+            <value>isolation</value>
+        </sys_choice>
+        <sys_choice action="INSERT_OR_UPDATE">
+            <dependent_value/>
+            <element>ward_type</element>
+            <hint/>
+            <inactive>false</inactive>
+            <label>pediatrics</label>
+            <language>en</language>
+            <name>x_snc_bedsense_admission</name>
+            <sequence/>
+            <synonyms/>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-09 17:18:55</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-09 17:18:55</sys_updated_on>
+            <value>pediatrics</value>
+        </sys_choice>
+    </sys_choice>
+</record_update>

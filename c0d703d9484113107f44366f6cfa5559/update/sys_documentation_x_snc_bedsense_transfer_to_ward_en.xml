@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="to_ward" label="To ward" language="en" table="x_snc_bedsense_transfer">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element>to_ward</element>
+            <help/>
+            <hint/>
+            <label>To ward</label>
+            <language>en</language>
+            <name>x_snc_bedsense_transfer</name>
+            <plural>To wards</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-12 12:48:36</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>To ward</sys_name>
+            <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+            <sys_update_name>sys_documentation_x_snc_bedsense_transfer_to_ward_en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-12 12:48:36</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>

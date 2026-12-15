@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="28f2406948cd13107f44366f6cfa55f0" label="Demand Forecast" max_length="40" name="x_snc_bedsense_demand_forecast" type="collection">
+        <element attributes="scale=1&#13;&#10;" label="Expected admissions" max_length="20" name="expected_admissions" type="decimal"/>
+        <element label="Forecast date" max_length="40" name="forecast_date" type="glide_date"/>
+        <element label="Ward" max_length="32" name="ward" reference="x_snc_bedsense_ward" type="reference"/>
+        <index name="index">
+            <element name="ward"/>
+        </index>
+    </element>
+</database>

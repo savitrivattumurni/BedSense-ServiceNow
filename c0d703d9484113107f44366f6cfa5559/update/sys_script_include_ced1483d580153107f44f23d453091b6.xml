@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_snc_bedsense.BedRecommender</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BedRecommender</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BedRecommender = Class.create();
+BedRecommender.prototype = {
+   initialize: function () {
+      this.S = gs.getCurrentScopeName() + '_';
+      // Weights from the submission (must add up to 100)
+      this.W = { ward: 35, urgency: 25, ready: 15, load: 15, retransfer: 10 };
+      // How well a bed's ward type fits the clinical need. Missing = never allowed.
+      this.COMPAT = {
+         general:    { general: 100, cardiac: 50 },
+         icu:        { icu: 100 },
+         isolation:  { isolation: 100 },
+         cardiac:    { cardiac: 100, icu: 70, general: 40 },
+         pediatrics: { pediatrics: 100, general: 30 }
+      };
+   },
+
+   _bool: function (v) {
+     var s = String(v);
+     return s == 'true' || s == '1';
+   },
+
+   // adm = admission GlideRecord. Returns the top 3 suggestions and logs them.
+   recommend: function (adm, excludeBedId) {
+     var need = String(adm.getValue('ward_type'));
+     var urgency = String(adm.getValue('urgency') || 'medium');
+     var needsIso = this._bool(adm.needs_isolation);
+     var compat = this.COMPAT[need] || {};
+     var W = this.W;
+     var cands = [];
+
+      var bg = new GlideRecord(this.S + 'bed');
+      bg.addQuery('status', 'IN', 'available,cleaning');
+      bg.query();
+      while (bg.next()) {
+        if (excludeBedId && bg.getUniqueValue() == excludeBedId) continue;
+        var wt = String(bg.ward.ward_type);
+
+          // STEP 1 - HARD RULES: unsafe beds never reach the scoring
+          if (compat[wt] === undefined) continue;
+          if (needsIso && !this._bool(bg.isolation_capable)) continue;
+
+          // STEP 2 - five signals, each 0-100
+          var near = this._bool(bg.near_station);
+          var ready = String(bg.status) == 'available';
+          var load = parseInt(String(bg.ward.occupancy_pct), 10) || 0;
+          var sWard = compat[wt];
+          var sUrg;
+          if (urgency == 'critical' || urgency == 'high') sUrg = near ? 100 : 40;
+          else if (urgency == 'medium') sUrg = near ? 70 : 60;
+          else sUrg = near ? 40 : 80;
+          var sReady = ready ? 100 : 50;
+          var sLoad = Math.max(0, 100 - load);
+          var sRetr = (wt == need) ? 100 : 30;
+
+          var score = Math.round((sWard * W.ward + sUrg * W.urgency + sReady * W.ready +
+                                  sLoad * W.load + sRetr * W.retransfer) / 100);
+
+          // One-line plain-language reason (template version)
+          var parts = [];
+          parts.push(wt == need ? 'ward type matches (' + wt + ')'
+                                : 'acceptable fallback ward (' + wt + ' bed for ' + need + ' need)');
+          if (needsIso) parts.push('isolation-capable');
+          if (near && (urgency == 'high' || urgency == 'critical'))
+            parts.push('close to the nursing station for ' + urgency + ' urgency');
+          else if (!near && urgency == 'low')
+            parts.push('keeps station-side beds free for urgent cases');
+          parts.push(ready ? 'bed is clean and ready now' : 'bed is being cleaned, ready shortly');
+          parts.push('ward is at ' + load + '% load');
+          var reason = parts.join('; ') + '.';
+          reason = reason.charAt(0).toUpperCase() + reason.slice(1);
+
+          cands.push({ id: bg.getUniqueValue(), no: bg.getValue('bed_number'),
+                       score: score, ready: ready, reason: reason });
+      }
+
+      cands.sort(function (a, b) {
+        return (b.score - a.score) || ((b.ready ? 1 : 0) - (a.ready ? 1 : 0));
+      });
+      var top = cands.slice(0, 3);
+
+      var lines = [];
+      for (var i = 0; i < top.length; i++) {
+        var lg = new GlideRecord(this.S + 'ai_decision_log');
+        lg.initialize();
+        lg.setValue('admission', adm.getUniqueValue());
+        lg.setValue('bed', top[i].id);
+        lg.setValue('rank', i + 1);
+        lg.setValue('score', top[i].score);
+        lg.setValue('reason', top[i].reason);
+        lg.setValue('decision', 'suggested');
+        lg.insert();
+        lines.push((i + 1) + ') ' + top[i].no + ' [' + top[i].score + '/100] ' + top[i].reason);
+      }
+      var summary = top.length ? lines.join('\n')
+                               : 'No valid bed right now. Wait for a discharge or choose a bed manually.';
+
+      // Write the summary back without re-triggering business rules
+      var up = new GlideRecord(this.S + 'admission');
+      if (up.get(adm.getUniqueValue())) {
+        up.setValue('suggestion_summary', summary);
+        up.setValue('state', top.length ? 'bed_suggested' : 'new');
+        up.setWorkflow(false);
+        up.update();
+      }
+      return top;
+   },
+
+   type: 'BedRecommender'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 13:07:19</sys_created_on>
+        <sys_id>ced1483d580153107f44f23d453091b6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BedRecommender</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_script_include_ced1483d580153107f44f23d453091b6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 13:07:19</sys_updated_on>
+    </sys_script_include>
+</record_update>

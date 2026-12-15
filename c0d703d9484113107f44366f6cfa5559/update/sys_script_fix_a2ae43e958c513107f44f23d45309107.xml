@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
+    <sys_script_fix action="INSERT_OR_UPDATE">
+        <before>false</before>
+        <description>Adds missing BedSense demo wards, beds, and admissions without deleting existing records.</description>
+        <name>BedSense Seed and Reset</name>
+        <record_for_rollback>true</record_for_rollback>
+        <script><![CDATA[// BedSense NON-DESTRUCTIVE SEED SCRIPT
+// Preserves all existing records. Creates only missing demo data.
+
+(function () {
+    var S = gs.getCurrentScopeName() + '_';
+
+    var wardData = [
+        { name: 'General Ward', type: 'general', prefix: 'GEN', beds: 10, busy: 6 },
+        { name: 'ICU Ward', type: 'icu', prefix: 'ICU', beds: 6, busy: 4 },
+        { name: 'Isolation Ward', type: 'isolation', prefix: 'ISO', beds: 4, busy: 2 },
+        { name: 'Cardiac Ward', type: 'cardiac', prefix: 'CAR', beds: 6, busy: 4 },
+        { name: 'Pediatrics Ward', type: 'pediatrics', prefix: 'PED', beds: 6, busy: 3 }
+    ];
+
+    var urgency = ['low', 'medium', 'high', 'critical'];
+    var firstNames = ['Aarav', 'Diya', 'Rohan', 'Ananya', 'Karthik',
+                      'Meera', 'Imran', 'Sneha', 'Vikram', 'Lakshmi'];
+    var lastNames = ['Sharma', 'Reddy', 'Naik', 'Patil', 'Khan',
+                     'Gowda', 'Rao', 'Hegde', 'Joshi', 'Shetty'];
+
+    var patientCount = 0;
+
+    function patientName() {
+        var name = firstNames[patientCount % firstNames.length] + ' ' +
+                   lastNames[(patientCount * 7) % lastNames.length];
+        patientCount++;
+        return name;
+    }
+
+    function findWard(type) {
+        var gr = new GlideRecord(S + 'ward');
+        gr.addQuery('ward_type', type);
+        gr.setLimit(1);
+        gr.query();
+
+        if (gr.next())
+            return gr.getUniqueValue();
+
+        return '';
+    }
+
+    function findBed(number) {
+        var gr = new GlideRecord(S + 'bed');
+        gr.addQuery('bed_number', number);
+        gr.setLimit(1);
+        gr.query();
+
+        if (gr.next())
+            return gr.getUniqueValue();
+
+        return '';
+    }
+
+    // 1. Create missing wards, preserving existing wards.
+    wardData.forEach(function (w) {
+        var wardId = findWard(w.type);
+
+        if (!wardId) {
+            var ward = new GlideRecord(S + 'ward');
+            ward.initialize();
+            ward.setValue('name', w.name);
+            ward.setValue('ward_type', w.type);
+            ward.setValue('threshold_pct', 80);
+            ward.setWorkflow(false);
+            wardId = ward.insert();
+        }
+
+        // 2. Create only missing beds.
+        for (var i = 1; i <= w.beds; i++) {
+            var number = w.prefix + '-' + ('00' + i).slice(-3);
+
+            if (findBed(number))
+                continue;
+
+            var isBusy = i > w.beds - w.busy;
+            var status = isBusy ? 'occupied' : 'available';
+
+            if (!isBusy && i == 3 &&
+                (w.type == 'general' || w.type == 'pediatrics')) {
+                status = 'cleaning';
+            }
+
+            var bed = new GlideRecord(S + 'bed');
+            bed.initialize();
+            bed.setValue('bed_number', number);
+            bed.setValue('ward', wardId);
+            bed.setValue('status', status);
+            bed.setValue('near_station', i <= 2);
+            bed.setValue(
+                'isolation_capable',
+                w.type == 'isolation' || (w.type == 'icu' && i <= 2)
+            );
+            bed.setWorkflow(false);
+
+            var bedId = bed.insert();
+
+            // Create an admission for each newly created occupied bed.
+            if (isBusy && bedId) {
+                var admission = new GlideRecord(S + 'admission');
+                admission.initialize();
+                admission.setValue('patient_name', patientName());
+                admission.setValue('age', 20 + (patientCount * 7) % 60);
+                admission.setValue('ward_type', w.type);
+                admission.setValue('needs_isolation', w.type == 'isolation');
+                admission.setValue('urgency', urgency[patientCount % 4]);
+                admission.setValue('expected_stay_days', 3 + (patientCount % 4));
+                admission.setValue('state', 'admitted');
+                admission.setValue('assigned_bed', bedId);
+                admission.setValue('admitted_on', gs.daysAgo(patientCount % 6));
+                admission.setWorkflow(false);
+                admission.insert();
+            }
+        }
+    });
+
+    // 3. Add historical admissions only if none exist.
+    var historyCheck = new GlideRecord(S + 'admission');
+    historyCheck.addQuery('state', 'discharged');
+    historyCheck.setLimit(1);
+    historyCheck.query();
+
+    if (!historyCheck.hasNext()) {
+        for (var d = 1; d <= 28; d++) {
+            var day = new GlideDateTime();
+            day.addDaysUTC(-d);
+
+            var dow = day.getDayOfWeekUTC();
+
+            wardData.forEach(function (w, index) {
+                var count = (dow == 1 ? 3 : (dow == 5 ? 2 : 1))
+                            + (index % 2);
+
+                for (var k = 0; k < count; k++) {
+                    var admission = new GlideRecord(S + 'admission');
+                    admission.initialize();
+                    admission.setValue('patient_name', patientName());
+                    admission.setValue('age', 20 + (patientCount * 7) % 60);
+                    admission.setValue('ward_type', w.type);
+                    admission.setValue('urgency', urgency[(d + k) % 4]);
+                    admission.setValue('expected_stay_days', 3);
+                    admission.setValue('state', 'discharged');
+                    admission.setValue('admitted_on', day.getValue());
+
+                    var dischargeDate = new GlideDateTime(day);
+                    dischargeDate.addDaysUTC(3);
+                    admission.setValue('discharged_on', dischargeDate.getValue());
+
+                    admission.setWorkflow(false);
+                    admission.insert();
+                }
+            });
+        }
+    }
+
+    // 4. Recalculate ward occupancy.
+    var wards = new GlideRecord(S + 'ward');
+    wards.query();
+
+    while (wards.next()) {
+        var total = 0;
+        var occupied = 0;
+
+        var beds = new GlideRecord(S + 'bed');
+        beds.addQuery('ward', wards.getUniqueValue());
+        beds.query();
+
+        while (beds.next()) {
+            total++;
+
+            var status = beds.getValue('status');
+            if (status == 'occupied' || status == 'reserved')
+                occupied++;
+        }
+
+        var percentage = total > 0
+            ? Math.round((occupied * 100) / total)
+            : 0;
+
+        wards.setValue('total_beds', total);
+        wards.setValue('occupied_beds', occupied);
+        wards.setValue('occupancy_pct', percentage);
+        wards.setValue('over_threshold', percentage >= 80);
+        wards.setWorkflow(false);
+        wards.update();
+    }
+
+    gs.info('BedSense non-destructive seed completed.');
+})();]]></script>
+        <sys_class_name>sys_script_fix</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-09 09:57:02</sys_created_on>
+        <sys_id>a2ae43e958c513107f44f23d45309107</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BedSense Seed and Reset</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_script_fix_a2ae43e958c513107f44f23d45309107</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 09:57:02</sys_updated_on>
+        <unloadable>false</unloadable>
+    </sys_script_fix>
+</record_update>

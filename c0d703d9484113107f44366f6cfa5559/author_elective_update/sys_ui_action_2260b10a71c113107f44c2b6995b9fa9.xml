@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_action">
+    <sys_ui_action action="DELETE">
+        <action_name>discharge_patient</action_name>
+        <active>false</active>
+        <client>false</client>
+        <client_script_v2><![CDATA[function onClick(g_form) {
+
+}]]></client_script_v2>
+        <comments/>
+        <condition>current.state == 'admitted'</condition>
+        <form_action>true</form_action>
+        <form_button>true</form_button>
+        <form_button_icon/>
+        <form_button_v2>false</form_button_v2>
+        <form_context_menu>false</form_context_menu>
+        <form_link>false</form_link>
+        <form_menu_button_v2>false</form_menu_button_v2>
+        <form_style/>
+        <format_for_configurable_workspace>false</format_for_configurable_workspace>
+        <hint/>
+        <isolate_script>false</isolate_script>
+        <list_action>false</list_action>
+        <list_banner_button>false</list_banner_button>
+        <list_button>false</list_button>
+        <list_button_icon/>
+        <list_choice>false</list_choice>
+        <list_context_menu>false</list_context_menu>
+        <list_link>false</list_link>
+        <list_save_with_form_button>false</list_save_with_form_button>
+        <list_style/>
+        <messages/>
+        <name>Discharge patient</name>
+        <onclick/>
+        <order>200</order>
+        <script><![CDATA[(function () {
+   var S = gs.getCurrentScopeName() + '_';
+   var bed = new GlideRecord(S + 'bed');
+   if (current.getValue('assigned_bed') && bed.get(current.getValue('assigned_bed'))) {
+     if (bed.getValue('status') == 'occupied') {
+       bed.setValue('status', 'cleaning');
+       bed.update();
+     }
+   }
+   current.setValue('state', 'discharged');
+   current.setValue('discharged_on', new GlideDateTime().getValue());
+   current.setValue('likely_discharge_24h', false);
+   current.update();
+   gs.addInfoMessage('Patient discharged. Bed moved to Cleaning.');
+   action.setRedirectURL(current);
+})();]]></script>
+        <show_form_icon_only>false</show_form_icon_only>
+        <show_insert>false</show_insert>
+        <show_list_icon_only>false</show_list_icon_only>
+        <show_multiple_update>false</show_multiple_update>
+        <show_query>false</show_query>
+        <show_update>true</show_update>
+        <sys_class_name>sys_ui_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 15:54:54</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>2260b10a71c113107f44c2b6995b9fa9</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Discharge patient</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_ui_action_2260b10a71c113107f44c2b6995b9fa9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:05:42</sys_updated_on>
+        <table>x_snc_bedsense_admission</table>
+        <ui11_compatible>true</ui11_compatible>
+        <ui16_compatible>false</ui16_compatible>
+    </sys_ui_action>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="BedSense">c0d703d9484113107f44366f6cfa5559</application>
+        <file_path/>
+        <instance_id>ca347c6d9770175007d2fd81c153afe4</instance_id>
+        <instance_name>sya-nov-1768-0049</instance_name>
+        <name>sys_ui_action_2260b10a71c113107f44c2b6995b9fa9</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_ui_action"&gt;&lt;sys_ui_action action="INSERT_OR_UPDATE"&gt;&lt;action_name&gt;discharge_patient&lt;/action_name&gt;&lt;active&gt;false&lt;/active&gt;&lt;client&gt;false&lt;/client&gt;&lt;client_script_v2&gt;&lt;![CDATA[function onClick(g_form) {
+
+}]]&gt;&lt;/client_script_v2&gt;&lt;comments/&gt;&lt;condition&gt;current.state == 'admitted'&lt;/condition&gt;&lt;form_action&gt;true&lt;/form_action&gt;&lt;form_button&gt;true&lt;/form_button&gt;&lt;form_button_icon/&gt;&lt;form_button_v2&gt;false&lt;/form_button_v2&gt;&lt;form_context_menu&gt;false&lt;/form_context_menu&gt;&lt;form_link&gt;false&lt;/form_link&gt;&lt;form_menu_button_v2&gt;false&lt;/form_menu_button_v2&gt;&lt;form_style/&gt;&lt;format_for_configurable_workspace&gt;false&lt;/format_for_configurable_workspace&gt;&lt;hint/&gt;&lt;isolate_script&gt;false&lt;/isolate_script&gt;&lt;list_action&gt;false&lt;/list_action&gt;&lt;list_banner_button&gt;false&lt;/list_banner_button&gt;&lt;list_button&gt;false&lt;/list_button&gt;&lt;list_button_icon/&gt;&lt;list_choice&gt;false&lt;/list_choice&gt;&lt;list_context_menu&gt;false&lt;/list_context_menu&gt;&lt;list_link&gt;false&lt;/list_link&gt;&lt;list_save_with_form_button&gt;false&lt;/list_save_with_form_button&gt;&lt;list_style/&gt;&lt;messages/&gt;&lt;name&gt;Discharge patient&lt;/name&gt;&lt;onclick/&gt;&lt;order&gt;200&lt;/order&gt;&lt;script&gt;&lt;![CDATA[(function () {
+   var S = gs.getCurrentScopeName() + '_';
+   var bed = new GlideRecord(S + 'bed');
+   if (current.getValue('assigned_bed') &amp;&amp; bed.get(current.getValue('assigned_bed'))) {
+     if (bed.getValue('status') == 'occupied') {
+       bed.setValue('status', 'cleaning');
+       bed.update();
+     }
+   }
+   current.setValue('state', 'discharged');
+   current.setValue('discharged_on', new GlideDateTime().getValue());
+   current.setValue('likely_discharge_24h', false);
+   current.update();
+   gs.addInfoMessage('Patient discharged. Bed moved to Cleaning.');
+   action.setRedirectURL(current);
+})();]]&gt;&lt;/script&gt;&lt;show_form_icon_only&gt;false&lt;/show_form_icon_only&gt;&lt;show_insert&gt;false&lt;/show_insert&gt;&lt;show_list_icon_only&gt;false&lt;/show_list_icon_only&gt;&lt;show_multiple_update&gt;false&lt;/show_multiple_update&gt;&lt;show_query&gt;false&lt;/show_query&gt;&lt;show_update&gt;true&lt;/show_update&gt;&lt;sys_class_name&gt;sys_ui_action&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2026-12-10 15:54:54&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;2260b10a71c113107f44c2b6995b9fa9&lt;/sys_id&gt;&lt;sys_mod_count&gt;1&lt;/sys_mod_count&gt;&lt;sys_name&gt;Discharge patient&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="BedSense" source="x_snc_bedsense"&gt;c0d703d9484113107f44366f6cfa5559&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="BedSense"&gt;c0d703d9484113107f44366f6cfa5559&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_ui_action_2260b10a71c113107f44c2b6995b9fa9&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2026-12-10 16:05:42&lt;/sys_updated_on&gt;&lt;table&gt;x_snc_bedsense_admission&lt;/table&gt;&lt;ui11_compatible&gt;true&lt;/ui11_compatible&gt;&lt;ui16_compatible&gt;false&lt;/ui16_compatible&gt;&lt;/sys_ui_action&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1091842451</payload_hash>
+        <record_name>Discharge patient</record_name>
+        <reverted_from/>
+        <source>0cd703d9484113107f44366f6cfa5590</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-10 16:05:42</sys_created_on>
+        <sys_id>6a15f142710513107f44c2b6995b9f83</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a260b40e5d0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-10 16:05:42</sys_updated_on>
+        <type>UI Action</type>
+        <update_guid>aa15f142e905131097be0599c02ac882</update_guid>
+        <update_guid_history>aa15f142e905131097be0599c02ac882:1091842451,18a2b10e0bc11310b38f5080540eb8f1:-168816720</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 12:26:04</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_action">sys_ui_action</sys_db_object>
+        <sys_id>0f59c7b7baa846bf80546303eb3ed219</sys_id>
+        <sys_metadata>2260b10a71c113107f44c2b6995b9fa9</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Discharge patient</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_parent display_value="Admission">eee1631948c913107f44366f6cfa55e8</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_scope_delete display_value="">6ee1e237ba3c45b4a348e56fda741cc4</sys_scope_delete>
+        <sys_update_name>sys_ui_action_2260b10a71c113107f44c2b6995b9fa9</sys_update_name>
+        <sys_update_version display_value="sys_ui_action_2260b10a71c113107f44c2b6995b9fa9">6a15f142710513107f44c2b6995b9f83</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 12:26:04</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

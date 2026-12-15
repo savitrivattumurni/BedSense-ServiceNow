@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description/>
+        <elevated_privilege>false</elevated_privilege>
+        <federated_id>xoJd0E1HMVqcmN62QUgzPQ5rO2H1rHRxuvt9Hic2SGc=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_snc_bedsense.ward_user</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>ward_user</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 14:22:31</sys_created_on>
+        <sys_id>d74a8359488113107f44366f6cfa5528</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_bedsense.ward_user</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_user_role_d74a8359488113107f44366f6cfa5528</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 14:22:31</sys_updated_on>
+    </sys_user_role>
+</record_update>

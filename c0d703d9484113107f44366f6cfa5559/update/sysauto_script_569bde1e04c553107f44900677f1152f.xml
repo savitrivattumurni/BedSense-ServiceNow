@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sysauto_script">
+    <sysauto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>true</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time>1970-01-01 00:00:00</entered_time>
+        <max_drift/>
+        <name>BedSense - Discharge readiness</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek>1</run_dayofweek>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month>1</run_month>
+        <run_period>1970-01-01 00:15:00</run_period>
+        <run_start>2026-12-11 13:32:23</run_start>
+        <run_time>1970-01-01 00:00:00</run_time>
+        <run_type>periodically</run_type>
+        <run_weekinmonth>1</run_weekinmonth>
+        <script><![CDATA[(function () {
+   var S = gs.getCurrentScopeName() + '_';
+   var gr = new GlideRecord(S + 'admission');
+   gr.addQuery('state', 'admitted');
+   gr.query();
+   var now = new GlideDateTime().getNumericValue();
+   while (gr.next()) {
+     var admitted = new GlideDateTime(gr.getValue('admitted_on')).getNumericValue();
+     var daysStayed = (now - admitted) / 86400000;
+     var expected = parseInt(gr.getValue('expected_stay_days'), 10) || 3;
+     var ordered = String(gr.discharge_ordered) == 'true';
+     var soon = ordered || (daysStayed >= expected - 1);
+     var flagged = String(gr.likely_discharge_24h) == 'true';
+     if (soon != flagged) {
+       gr.setValue('likely_discharge_24h', soon);
+       gr.setWorkflow(false);
+       gr.update();
+     }
+   }
+ })();]]></script>
+        <sys_class_name>sysauto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 13:35:38</sys_created_on>
+        <sys_id>569bde1e04c553107f44900677f1152f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BedSense - Discharge readiness</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sysauto_script_569bde1e04c553107f44900677f1152f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 13:35:38</sys_updated_on>
+        <time_zone/>
+        <upgrade_safe>false</upgrade_safe>
+    </sysauto_script>
+</record_update>

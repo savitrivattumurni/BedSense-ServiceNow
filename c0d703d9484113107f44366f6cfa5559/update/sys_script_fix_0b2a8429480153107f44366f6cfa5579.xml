@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_fix">
+    <sys_script_fix action="INSERT_OR_UPDATE">
+        <before>false</before>
+        <description>Validates BedSense tables, columns and choice values</description>
+        <name>	BedSense Preflight</name>
+        <record_for_rollback>true</record_for_rollback>
+        <script><![CDATA[(function () {
+
+    var S = gs.getCurrentScopeName() + '_';
+
+    gs.info('BEDSENSE PREFLIGHT: Starting validation. Scope: ' + S);
+
+    // Stop if the script is running in Global scope
+    if (S == 'global_') {
+        gs.info('BEDSENSE PREFLIGHT: STOP. Create this script inside BedSense application.');
+        return;
+    }
+
+    // Define required tables and fields
+    var spec = {
+
+        ward: [
+            'name',
+            'ward_type',
+            'total_beds',
+            'occupied_beds',
+            'occupancy_pct',
+            'threshold_pct',
+            'over_threshold'
+        ],
+
+        bed: [
+            'bed_number',
+            'ward',
+            'status',
+            'isolation_capable',
+            'near_station'
+        ],
+
+        admission: [
+            'number',
+            'patient_name',
+            'age',
+            'ward_type',
+            'needs_isolation',
+            'urgency',
+            'expected_stay_days',
+            'state',
+            'assigned_bed',
+            'override_reason',
+            'suggestion_summary',
+            'admitted_on',
+            'discharged_on',
+            'discharge_ordered',
+            'likely_discharge_24h',
+            'transfer_count',
+            'minutes_to_place'
+        ],
+
+        ai_decision_log: [
+            'admission',
+            'bed',
+            'rank',
+            'score',
+            'reason',
+            'decision',
+            'decided_by',
+            'override_reason'
+        ],
+
+        capacity_alert: [
+            'ward',
+            'occupancy_pct',
+            'x_snc_bedsense_state',
+            'message'
+        ],
+
+        demand_forecast: [
+            'ward',
+            'forecast_date',
+            'expected_admissions'
+        ]
+
+    };
+
+    var problems = 0;
+    var tablesChecked = 0;
+    var fieldsChecked = 0;
+
+    // Validate tables and fields
+    for (var t in spec) {
+
+        if (!spec.hasOwnProperty(t)) {
+            continue;
+        }
+
+        var tableName = S + t;
+        var gr = new GlideRecord(tableName);
+
+        gs.info('BEDSENSE PREFLIGHT: Checking table ' + tableName);
+
+        if (!gr.isValid()) {
+
+            gs.info('BEDSENSE PREFLIGHT: MISSING TABLE ' + tableName);
+
+            problems++;
+
+            continue;
+        }
+
+        tablesChecked++;
+
+        for (var i = 0; i < spec[t].length; i++) {
+
+            var fieldName = spec[t][i];
+
+            fieldsChecked++;
+
+            if (!gr.isValidField(fieldName)) {
+
+                gs.info(
+                    'BEDSENSE PREFLIGHT: MISSING FIELD ' +
+                    t + '.' + fieldName
+                );
+
+                problems++;
+
+            }
+
+        }
+
+    }
+
+    // Choice validation is skipped because of cross-scope restrictions.
+    gs.info(
+        'BEDSENSE PREFLIGHT: Choice validation skipped. ' +
+        'Verify choice values manually in Dictionary Entries.'
+    );
+
+    // Final report
+    gs.info('------------------------------------------');
+
+    gs.info('BEDSENSE PREFLIGHT: TABLES CHECKED: ' + tablesChecked);
+
+    gs.info('BEDSENSE PREFLIGHT: FIELDS CHECKED: ' + fieldsChecked);
+
+    gs.info('BEDSENSE PREFLIGHT: Problems found: ' + problems);
+
+    gs.info('BEDSENSE PREFLIGHT: Validation completed.');
+
+    gs.info('------------------------------------------');
+
+})();]]></script>
+        <sys_class_name>sys_script_fix</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 19:06:51</sys_created_on>
+        <sys_id>0b2a8429480153107f44366f6cfa5579</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>	BedSense Preflight</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_script_fix_0b2a8429480153107f44366f6cfa5579</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-09 07:52:30</sys_updated_on>
+        <unloadable>false</unloadable>
+    </sys_script_fix>
+</record_update>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_style">
+    <sys_ui_style action="DELETE">
+        <alt/>
+        <element>status</element>
+        <name>x_snc_bedsense_bed</name>
+        <style>	background-color:#bbf7d0;</style>
+        <sys_class_name>sys_ui_style</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 07:40:58</sys_created_on>
+        <sys_id>ba841aa259c113107f44d8e07cad3db3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_bedsense_bed</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_ui_style_ba841aa259c113107f44d8e07cad3db3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 07:40:58</sys_updated_on>
+        <themed_style/>
+        <value>available</value>
+    </sys_ui_style>
+    <sys_translated_text action="DELETE" query="documentkey=ba841aa259c113107f44d8e07cad3db3"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="BedSense">c0d703d9484113107f44366f6cfa5559</application>
+        <file_path/>
+        <instance_id>ca347c6d9770175007d2fd81c153afe4</instance_id>
+        <instance_name>sya-nov-1768-0049</instance_name>
+        <name>sys_ui_style_ba841aa259c113107f44d8e07cad3db3</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_style"><sys_ui_style action="INSERT_OR_UPDATE"><alt/><element>status</element><name>x_snc_bedsense_bed</name><style>	background-color:#bbf7d0;</style><sys_class_name>sys_ui_style</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-12 07:40:58</sys_created_on><sys_id>ba841aa259c113107f44d8e07cad3db3</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_snc_bedsense_bed</sys_name><sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package><sys_policy/><sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope><sys_update_name>sys_ui_style_ba841aa259c113107f44d8e07cad3db3</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-12 07:40:58</sys_updated_on><themed_style/><value>available</value></sys_ui_style><sys_translated_text action="delete_multiple" query="documentkey=ba841aa259c113107f44d8e07cad3db3"/></record_update>]]></payload>
+        <payload_hash>1176237317</payload_hash>
+        <record_name>x_snc_bedsense_bed</record_name>
+        <reverted_from/>
+        <source>0cd703d9484113107f44366f6cfa5590</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 07:40:58</sys_created_on>
+        <sys_id>14c4dea259c113107f44d8e07cad3d3e</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a26932ad480000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 07:40:58</sys_updated_on>
+        <type>Style</type>
+        <update_guid>94c4dea271c11310b157d4e14f4b3a3d</update_guid>
+        <update_guid_history>94c4dea271c11310b157d4e14f4b3a3d:1176237317</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 08:16:44</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_style">sys_ui_style</sys_db_object>
+        <sys_id>42f01371a56c4224b087d49c94ae2449</sys_id>
+        <sys_metadata>ba841aa259c113107f44d8e07cad3db3</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_snc_bedsense_bed</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_parent display_value="Bed">7fa59b9d488513107f44366f6cfa556d</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_scope_delete display_value="">6ee1e237ba3c45b4a348e56fda741cc4</sys_scope_delete>
+        <sys_update_name>sys_ui_style_ba841aa259c113107f44d8e07cad3db3</sys_update_name>
+        <sys_update_version display_value="sys_ui_style_ba841aa259c113107f44d8e07cad3db3">14c4dea259c113107f44d8e07cad3d3e</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 08:16:44</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

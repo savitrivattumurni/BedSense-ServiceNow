@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="cdbb7f99488d13107f44366f6cfa5555" label="Capacity Alert" max_length="40" name="x_snc_bedsense_capacity_alert" type="collection">
+        <element label="AI recommendation" max_length="2000" name="ai_recommendation" type="string"/>
+        <element choice="3" default="open" label="State" max_length="40" name="x_snc_bedsense_state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="-- New choice --" value="-- New choice --"/>
+                <element inactive_on_update="false" label="Escalated" value="escalated"/>
+                <element inactive_on_update="false" label="Open" sequence="100" value="open"/>
+            </choice>
+        </element>
+        <element label="Ward" max_length="32" name="ward" reference="x_snc_bedsense_ward" type="reference"/>
+        <element label="Message" max_length="255" name="message" type="string"/>
+        <element label="Occupancy %" max_length="40" name="occupancy_pct" type="integer"/>
+        <index name="index">
+            <element name="ward"/>
+        </index>
+    </element>
+</database>

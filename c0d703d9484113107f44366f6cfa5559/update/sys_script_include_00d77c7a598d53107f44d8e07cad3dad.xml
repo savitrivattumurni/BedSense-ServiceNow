@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <active>true</active>
+        <api_name>x_snc_bedsense.BedSenseAdvisor</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>BedSenseAdvisor</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var BedSenseAdvisor = Class.create();
+BedSenseAdvisor.prototype = {
+   initialize: function () {
+      this.S = gs.getCurrentScopeName() + '_';
+   },
+
+   // READ-ONLY snapshot the AI agent reasons over. Returns a JSON string. No patient names.
+   snapshot: function (alertId) {
+      var al = new GlideRecord(this.S + 'capacity_alert');
+      if (!alertId || !al.get(alertId)) return JSON.stringify({ error: 'alert not found' });
+      var wardId = al.getValue('ward');
+      var w = new GlideRecord(this.S + 'ward');
+      if (!w.get(wardId)) return JSON.stringify({ error: 'ward not found' });
+      var wardType = w.getValue('ward_type');
+      var out = {
+         ward: w.getValue('name'),
+         occupancy_pct: parseInt(w.getValue('occupancy_pct'), 10),
+         limit_pct: parseInt(w.getValue('threshold_pct'), 10),
+         beds_total: parseInt(w.getValue('total_beds'), 10),
+         beds_busy: parseInt(w.getValue('occupied_beds'), 10),
+         beds_available_now: 0,
+         beds_cleaning: [],
+         patients_likely_to_leave_24h: [],
+         forecast_admissions_next_3_days: 0
+      };
+
+      var b = new GlideRecord(this.S + 'bed');
+      b.addQuery('ward', wardId);
+      b.query();
+      while (b.next()) {
+         var st = b.getValue('status');
+         if (st == 'available') out.beds_available_now++;
+         if (st == 'cleaning') out.beds_cleaning.push(b.getValue('bed_number'));
+      }
+
+      var a = new GlideRecord(this.S + 'admission');
+      a.addQuery('state', 'admitted');
+      a.addQuery('ward_type', wardType);
+      a.addQuery('likely_discharge_24h', true);
+      a.setLimit(10);
+      a.query();
+      while (a.next()) {
+         out.patients_likely_to_leave_24h.push({
+            admission: a.getValue('number'),
+            bed: String(a.assigned_bed.bed_number),
+            discharge_ordered: String(a.discharge_ordered) == 'true',
+            expected_stay_days: parseInt(a.getValue('expected_stay_days'), 10)
+         });
+      }
+
+      var f = new GlideRecord(this.S + 'demand_forecast');
+      f.addQuery('ward', wardId);
+      f.orderBy('forecast_date');
+      f.setLimit(3);
+      f.query();
+      while (f.next()) out.forecast_admissions_next_3_days += parseFloat(f.getValue('expected_admissions')) || 0;
+      out.forecast_admissions_next_3_days = Math.round(out.forecast_admissions_next_3_days * 10) / 10;
+
+      return JSON.stringify(out);
+   },
+
+   // The ONLY write the agent can do: store its plan as text on the alert
+   saveRecommendation: function (alertId, text) {
+      var al = new GlideRecord(this.S + 'capacity_alert');
+      if (!alertId || !al.get(alertId)) return 'alert not found';
+      al.setValue('ai_recommendation', String(text).substring(0, 2000));
+      al.update();
+      return 'saved';
+   },
+
+   type: 'BedSenseAdvisor'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-12 19:38:26</sys_created_on>
+        <sys_id>00d77c7a598d53107f44d8e07cad3dad</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>BedSenseAdvisor</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_script_include_00d77c7a598d53107f44d8e07cad3dad</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-12 19:38:26</sys_updated_on>
+    </sys_script_include>
+</record_update>

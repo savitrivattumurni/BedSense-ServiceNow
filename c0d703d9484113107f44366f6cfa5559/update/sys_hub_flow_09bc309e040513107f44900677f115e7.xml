@@ -1,0 +1,1264 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=7148000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>bedsense_bed_turnaround</internal_name>
+        <label_cache>[{"name":"undefined","label":" - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record","usedInstances":{},"attributes":{}},{"name":"1ac5eca2-7014-48e4-843e-7d6ed8dacb0e.status","label":"2 - Look Up Record➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Error","value":"1","order":0.0},{"label":"Success","value":"0","order":1.0}],"usedInstances":{},"attributes":{"uiType":"choice","uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"5e478657-3a84-4a60-a92b-d3e80005ad34"}},{"name":"Updated_1.current.bed_number","label":"Trigger - Record Updated➛Bed Record➛Bed number","reference":"","reference_display":"Bed number","type":"string","base_type":"string","parent_table_name":"x_snc_bedsense_bed","column_name":"bed_number","choices":[{"order":0.0}],"usedInstances":{"92402b11-414f-4db4-a744-53e47b1adc16":["ah_subject"],"e620c08f-9f34-40a3-a7f7-750099ff4f06":["ah_subject"]}},{"name":"Updated_1.current.sys_id","label":"Trigger - Record Updated➛Bed Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_snc_bedsense_bed","column_name":"sys_id","choices":[{"order":0.0}],"usedInstances":{"1ac5eca2-7014-48e4-843e-7d6ed8dacb0e":[null,"conditions"]}},{"name":"1ac5eca2-7014-48e4-843e-7d6ed8dacb0e.Record.status","label":"2 - Look Up Record➛Bed Record➛Status","reference":"","reference_display":"Status","type":"choice","base_type":"choice","parent_table_name":"x_snc_bedsense_bed","column_name":"status","choices":[{"label":"-- None --","image":"","sequence":-1.0,"used":false,"reference":false,"rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"image":"","sequence":0.0,"used":false,"label":"Available","reference":false,"rawLabel":"Available","selected":false,"missing":false,"value":"available","parameters":{"name":"x_snc_bedsense_bed","dependent_values":[""],"dependent_values_map":{"":"Available"}}},{"image":"","sequence":1.0,"used":false,"label":"Occupied","reference":false,"rawLabel":"Occupied","selected":false,"missing":false,"value":"occupied","parameters":{"name":"x_snc_bedsense_bed","dependent_values":[""],"dependent_values_map":{"":"Occupied"}}},{"image":"","sequence":2.0,"used":false,"label":"Cleaning","reference":false,"rawLabel":"Cleaning","selected":false,"missing":false,"value":"cleaning","parameters":{"name":"x_snc_bedsense_bed","dependent_values":[""],"dependent_values_map":{"":"Cleaning"}}},{"image":"","sequence":400.0,"used":false,"label":"Reserved","reference":false,"rawLabel":"Reserved","selected":false,"missing":false,"value":"reserved","parameters":{"name":"x_snc_bedsense_bed","dependent_values":[""],"dependent_values_map":{"":"Reserved"}}}],"usedInstances":{"21bd6166-c346-450f-a9cf-8ad1054b698c":["condition"],"5cdbaa10-66ac-44f2-ba66-067f0cfb0a89":["condition"],"d6fcdd01-ece6-41c6-ae70-408ffa807862":["condition"]}},{"name":"1ac5eca2-7014-48e4-843e-7d6ed8dacb0e.Record","label":"2 - Look Up Record➛Bed Record","reference":"x_snc_bedsense_bed","reference_display":"Bed","type":"reference","base_type":"reference","usedInstances":{"8cb55385-36c9-4acd-8895-c1405f28d77a":["record"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}}]</label_cache>
+        <master_snapshot>e6f79556040913107f44900677f1153a</master_snapshot>
+        <master_snapshot_digest/>
+        <name>BedSense Bed Turnaround</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>36f79556040913107f44900677f115e1</remote_trigger_id>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:37:47</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>09bc309e040513107f44900677f115e7</sys_id>
+        <sys_mod_count>42</sys_mod_count>
+        <sys_name>BedSense Bed Turnaround</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_hub_flow_09bc309e040513107f44900677f115e7</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>d3f7d556040913107f44900677f11573</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=09bc309e040513107f44900677f115e7"/>
+    <sys_variable_value action="delete_multiple" query="document_key=09bc309e040513107f44900677f115e7"/>
+    <sys_flow_record_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition table="x_snc_bedsense_bed">status=cleaning<item display_value="Cleaning" endquery="false" field="status" goto="false" newquery="false" operator="=" or="false" value="cleaning"/>
+        </condition>
+        <name/>
+        <on_delete>false</on_delete>
+        <on_insert>false</on_insert>
+        <on_update>true</on_update>
+        <published_version/>
+        <run_flow_in>background</run_flow_in>
+        <run_on_extended>false</run_on_extended>
+        <run_when_setting>both</run_when_setting>
+        <run_when_user_list/>
+        <run_when_user_setting>any</run_when_user_setting>
+        <sys_class_name>sys_flow_record_trigger</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>36f79556040913107f44900677f115e1</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <table>x_snc_bedsense_bed</table>
+        <trigger_definition/>
+    </sys_flow_record_trigger>
+    <sys_trigger_runner_mapping action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <data>{"run_flow_in":"background","run_when_user_list":[],"run_when_setting":"both","run_when_user_setting":"any","run_on_extended":"false"}</data>
+        <identifier>09bc309e040513107f44900677f115e7</identifier>
+        <identifier_type>flow</identifier_type>
+        <runner>FDTriggerRunner</runner>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_id>3af79556040913107f44900677f115e2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <trigger display_value="">36f79556040913107f44900677f115e1</trigger>
+    </sys_trigger_runner_mapping>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=09bc309e040513107f44900677f115e7^sys_idNOT IN3af79556040913107f44900677f115e2"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=09bc309e040513107f44900677f115e7"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=09bc309e040513107f44900677f115e7^sys_idNOT IN0dbc309e040513107f44900677f115e8"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>09bc309e040513107f44900677f115e7</id>
+        <name>BedSense Bed Turnaround</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:37:47</sys_created_on>
+        <sys_id>0dbc309e040513107f44900677f115e8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:37:47</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=0dbc309e040513107f44900677f115e8"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=09bc309e040513107f44900677f115e7^sys_idNOT IN30ec749e040513107f44900677f115ab,cdec749e040513107f44900677f115f0,f8ec749e040513107f44900677f115c0"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</model>
+        <model_id>09bc309e040513107f44900677f115e7</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_09bc309e040513107f44900677f115e7</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:38:35</sys_created_on>
+        <sys_id>30ec749e040513107f44900677f115ab</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:54</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=30ec749e040513107f44900677f115ab"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,co_type_name=FDCollection,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</model>
+        <model_id>09bc309e040513107f44900677f115e7</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_09bc309e040513107f44900677f115e7</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:38:35</sys_created_on>
+        <sys_id>cdec749e040513107f44900677f115f0</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:38:35</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=cdec749e040513107f44900677f115f0"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</model>
+        <model_id>09bc309e040513107f44900677f115e7</model_id>
+        <model_table>sys_hub_flow</model_table>
+        <name>var__m_sys_hub_flow_input_09bc309e040513107f44900677f115e7</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:38:35</sys_created_on>
+        <sys_id>f8ec749e040513107f44900677f115c0</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:54</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=f8ec749e040513107f44900677f115c0"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=09bc309e040513107f44900677f115e7"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=09bc309e040513107f44900677f115e7"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=09bc309e040513107f44900677f115e7^sys_idNOT IN28ec709e040513107f44900677f1151d"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:38:34</sys_created_on>
+        <sys_id>28ec709e040513107f44900677f1151d</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:55</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=09bc309e040513107f44900677f115e7^sys_idNOT IN75aeb092044513107f44900677f115fb,11468952048513107f44900677f115d1,1070159e044513107f44900677f11545,a906c152048513107f44900677f11557"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:46:18</sys_created_on>
+        <sys_id>75aeb092044513107f44900677f115fb</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-11 13:00:59</sys_updated_on>
+        <ui_id>1ac5eca2-7014-48e4-843e-7d6ed8dacb0e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VX32/iOBD+V6I8UzYhQKBvd62QVtrdSttuX3ZXlhM7xTpjZ22nLUX87ztOHOAgBXKFU0/3BBmPPb++b8b+vvAZ8S/9AQnG2Xg8GMVBEEVBMBxGKQ6TJBqmSZAkod/xBZ5R0NRSGWTmOQXRI+bFSoZ1CiLCdM7x/N6tYM9I7wXk6ZRxoqjwL7//7Pg5VnCaocq/XGwtHesOxwnloHoLtr27yp8GF8ufS7AhWVp/f3Jbr2qhVMS6EnV8+myoIBR8yDDXtOPPsCDYSDVfSRTF5EbwtWDKhIHTfKv8rNkL2It6Vi+jEFVKq7XVJ3IpqsTZNTb41qgiNYVyqpWzGvKxWIW5SmRDzp37wbKz1n+x+nhbn9DNDeES8k1ohgturv6ZzbCtzZ61WQV4kxsmoep+ZOuCE16HL3kxE1+qWvorD+8bwFatXL+CuUJDsmluC2or5MqV3U7l09e6GhMmSr/cIpcp5qsvbIxiSWFsXhZ+RlDGKCeICc6EtQRls/ChnM7AAprhPGfiAeVKPrLyVIhl1n3g8NHNuHyyuWAPootTG3kXgIW7E5Bfl+J7rJjNwmc4BjZ3rMEpbHX2kE4Vyw16YuSBmrX1WotI84T5X03rDnGoLlQZnr/s+HqurzjWep1sgCn6VdgcVKl32UNlocotpRd/QASP1CXKYqCkbbiXtphsUbQq9AZedvtH685xhAt1Fm4sIr1k/ppXrnVUNS81/t4+JnbB+1It1PA+WQsZBadpIU0U36VgKwbuUstC7Q3MOiOBmhjbHvhVbg6hf7x3aI3XOGMZmkE+Wc4pUjQF7GiEFUWZLARBVXAbtLDJzpjSxinv0uQrhdILTwKmPDOlXqntrbRbUuhwHDWFPmZeHYizpj0IxCsD8VaBtAu7zcjun4xv/RPxbT0OJ5jxshra0HyjnFQpqV4Z2wcKuQcRR870I50KT+rU24d+EwUah/8BX098JThP4zr9YE4pTvo9PIyjMAyCMCBxMIrjcDRMsiGO+9maowhpkcJdAk7OACpwPKqhUdc52O0/1YWibaM5wqsagtdS/CiCoBcbz7oF9fVqtw477hpKIiWnWGx1lDuYCB8mzn+H18G76yr/yhR/KxsKdred6UrUmOtzDf2CfRPsV0E/WoiNaNAbhSS9GMVhfNHPyPBiTPDgAo+TQRwRmvazc1yEyWDvLXTjKpBKQZiNS2++m+YaMWIBH5HF4lsOIVOCwm5aKKiJ6Vbry+UuEVvsbMfVIyKquXq1GVJTmPWA35Z9ajqgHkgnpGTwXyLlu7xan+kGTfbePHF/jafquDVjnsvun1CiqYD8wZ9dbvxJ29+Fj/Cohv2dc2nLQwf28rPpFVlu23pFBv/PV+T7vI2BQ4wDQlBVQi0LVabyEaW80OWCwkK758vpZsnP3xiWDN+cFQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=75aeb092044513107f44900677f115fb"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>5cdbaa10-66ac-44f2-ba66-067f0cfb0a89</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 07:19:35</sys_created_on>
+        <sys_id>11468952048513107f44900677f115d1</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-11 13:00:59</sys_updated_on>
+        <ui_id>92402b11-414f-4db4-a744-53e47b1adc16</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Y227bOBD9FYLPhle+x3naNkawAdIWaNzuQxAIFElZ3KVELUXZ9Rr59x1KlCVf4NgbB00BvxjmkNScGZ4zI+pxhQXD13gwvvKGQdgnI6/X7XneVXc8Dnrj0Lsajb0OI7iFExJzWEki3ygYzonM7Tgjc2G0mBNj4lwn4vdZTIRsUxXDIiayVJLl92PW0khIpnmCrx+fWjglGvwZrvH1amvqWMCSBFzC0qnaRW+WaQEI0CQzN7536x8qo9LM+u+1MP9heMI4OA6JzHgLxyRhxCi9xNdG52DQnLAviVw2VvzIxL/g5MrzPDsfcoiAWq+4MfRdikpzOCGGgP+cmly7pTRSgvKsjJ3xkOTS3DRt5YIvqREqKbcYEshqt5J5nHwuo8frB1QnApY8AxA8tfElZg0/fIjU4muF8lYkRSrcpFSUyPUITlOLIDcWzwpzyWN4kB+TNIU0+qlWc1FsBixxeyZh0A6lWoDTTMySNqEWeBvSSdq3YJ8U5u9ECxvFJ3gMbLbApYhFQQhsU46fWzhbZjeSZFkdHuTV/ye34MpgXVh+mRm7hWqRmg/gc85dBM8tJwJvOAyCYTAY9WpOjWnIRkE4JCPaq2m0IAAkJvpvn1sGN+TQ2WV9gfZUfh+BpeL3XUJlzjj6swJ1CKcjfqCU5CTZYv4UkP52a3NSs797mP3OskP/SFgy4ZKVyCgE5yiXiKA1JGs0EUcFMvhHDBIZyuC02miqkHBRNXa00FLlKM4zA8sMzBiiZ/BHcwpg27ghuv77lZyjg7NO9nLll9Dk+QXYYYeKOh9u1PGA0obudmV3suSO8F5J7uPNzR4spzSVwf+T1aWr/HJdpX+QVpTVRCrr2HlJfYT39XtSWU2/Vii2UTl6M0Xz4iwE2+L4xM2gu0lNdO9V/eNDlikqoAFkjV6xECaC6r+n7Pe6m5qAJiIKAu7Xxl09/Q40Ur5IniCR8IETTaNbwaU96iSPg4LUm9Kh0Oi1v0Va12feS2Mo0uYXhHtBTeQgn8PuZllWbHleOR3hft0jSuc7aJyMIhPLLf38Mf10Xwtn9MoOMRwMesNLi3h1i0gXrMu0SlMX2xu1ic7hC22/plJDLOd9/3kZQd0qbC72I3L83rHdN/eiz+WE43rnRK6XpdL1iCk0ho2bADIOXuNt6SKEVwtBZH5JYBdb4fwNlDA4/B5ON4pqlgd/cWoaSvjIGXoM4KfshygVUj7Zq6VthAkCViFLpOVq9S2FkDnzO22aa20vnrDNL7c9P+8q6oxPPvFj18sZqZT5sM7HvhydckMZXj57/XTRnV9c7GCR594Gcc59wz7CecXjrQv2yffr/uV+/fPp+6b366f/AIqhWHG8GAAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=11468952048513107f44900677f115d1"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>d6fcdd01-ece6-41c6-ae70-408ffa807862</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:04:00</sys_created_on>
+        <sys_id>1070159e044513107f44900677f11545</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-11 13:00:59</sys_updated_on>
+        <ui_id>8cb55385-36c9-4acd-8895-c1405f28d77a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXU/bMBT9K5Wf2yhpQil926iQJjGQYOoLQ9GNfdtacpzMdoCu6n/fTeKkFTBWJF7Q8hTfL59zcuzcbZkUbMYSFGF0Fk14HMXxOAzH0yTKJnEWjUUMiBEbMg05UqVBXhhB6wdQVR3YbiPgJ8hhPDoNo2SUTDEZTZMYR6digmIqgGchBjdN325HnULaUsFm4QdQhK+lEgY1m93dD1kJhvZyaNhs+yx1LFgFGSoqvenQPkfvNmW9FgWvctQulV3w0nfOfWbwbU4ZaqrhROGQ4ZNDLZCALEFZHLIctABXmA2bOVNRwCCIa602fcVaatcSzeHJyt+0cxLWdUskZtyL0C9TL1AbXs7BwS1N5q4yvV6F5GhbTQQuoVLu/DDWFlyXTha6bXGQqa67UFWur1pFWD/g4HtUlkBgWfOskbe0lrfr4vGmA3khdSOJp6gKDqpfgXNGZpWr4WwZKmw0zqEspV6lpSkeZNNMUPJgpWgRLFXxSHtaudIB8Bp3QKpCcEHxeRNegJE1ie80hpp3Q2Y39lyBtXsqpGH6q6qRtMQ8hbRRoZEgbZxQN3MjS/eFtnpAD3w39MchO3nLYfxsb6iDmfsj8ZRazdMMhUVNStLLS9d/bYLvM/4RsDrj/2g+9+swvfdfxC4PewdXbcI7/+TDnD/9TM73ND699f9l+HD85pV64KTG4/bA7NaBq+zPKgxjuk15VcrX7P6Xqvf5/wiUnf8vJCphX4HdmR9zgucwbWk8OwA+OVj4ZH/9f9gpiCZh83yis/Df/AXu/wBWvGvWFgkAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1070159e044513107f44900677f11545"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent/>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>5cdbaa10-66ac-44f2-ba66-067f0cfb0a89</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 07:18:30</sys_created_on>
+        <sys_id>a906c152048513107f44900677f11557</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-11 13:00:59</sys_updated_on>
+        <ui_id>9f94c0db-0340-4782-bcec-1eb7de277d15</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1TTW/iMBD9K8hnQAlJKeW2W1RppW4rtRWXtoom9kAtOU7Wdigs4r/vJHGApR+iUg9baTllPv3eY979mknBxixGEYRn4ZBHYRQNgmAwisN0GKXhQESAGLIu05AhdRrkuREUL0CVVWK9DoGfIIdB7zQI4148wrg3iiPsnYohipEAngbYv6nnNhuaFNIWClZTv4Ay/EkqYVCz8f1jlxVg6C2Hho3XB6VjwSpIUVHrTYv2EL1bFVUscl5mqF0i2+Sln5z4SufHhCo0VMEJgy7DpUMtkIDMQFnssgy0AJebFRs7U1LCIIhrrVbbjiepXUM0g6WVv+nlOKj6ZkjMuBdhGyZeoCY9m4CDW9rMXWm2euWSo200ETiDUrnz/VzTcF04metmxEGq2ulclZm+ahRh2wV7/0dpCQQWFc8KeUNrdvuUP9+0IC+kriXxFFXOQW0jcM7ItHQVnDVDhbXGGRSF1POkMPlC1sMEJevPFQX9mcqf6U0r57oPvMLdJ1Whf0H5SZ2egpEViZ+0hoY3XWZX9lyBtTsqpGHyq6yQNMQ8haRWoZYgqS+hGuZGFu4bPbVAD3zT9XYIBu9eGO4OqnaB3bODdeBK+1AGQSRgAVLVur84+rfaPuaEI3C2TriQqIR9Bbh3gsOM8DlMGiJ/m+HOFztTX9z64dMMEQ6D+vffFv+uLdKT986Nn+2ua2/nzhrLxGqepCgsalKSPl764nud/JgLjoDVuuDO2+w1mK0RDnOX+7Odq6bgDXDyafc/+kqX72l8+dN/6+Af/wBXAOBHGAkAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=a906c152048513107f44900677f11557"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=09bc309e040513107f44900677f115e7"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=09bc309e040513107f44900677f115e7^sys_idNOT IN296eb852044513107f44900677f11594,e7eac19a048513107f44900677f11563,f6f481de044513107f44900677f115e0"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">2d6eb852044513107f44900677f11593</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Wait for a duration of time">fdb2541473031300b61e66476bf6a70e</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:45:11</sys_created_on>
+        <sys_id>296eb852044513107f44900677f11594</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:55</sys_updated_on>
+        <ui_id>82b103d3-9869-466e-8a28-d25f78d15a7f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1YUXObOBD+KwzPPh8CA7HfOk0704deb1pPXzodRojF1pwMHIgkvkz++61AYOFA3STOtb12Jg9otdJ+u/vtrpxbO69lUctqnb+oKr7J7NWnzzObZ0qG37d2Rndgr2zJd1BGJQgq+RVESV3iR55FeQH4lZf2zL6iolaqNJWg1gmvCkH3H4/EbMtFUoK2VNASDaid1e3RltwXEAkag8DTL7c5Z4DHeYKrhNEFcfxF6Dke8RwnDggEwSIM4jSgoRugXndwrYBbHXCrA24ZwL/eRQUJNVkHJi8ThRwRzGy4kZAlgPBSKiqY2TuaJercvpeUQJN3mTgItjyTeJ+tlG8q/g9evnCUXgoYBgbtXr+MdEhbcYuizVLnbRfk41xooM7d7KAbQ5qXYCj3Aq1N7jALCaS0FvLlw42RBxlzlbHWpXeFijvqeCrkNBY6DiwX9S77o82W3UM7JpgWX47Tr64wjFCoVKnYy7LGPKQftvn1+y7Mr3nWQNJJEjmjol9RKUse11LF4tYGATu8J9rRouDZJirK/Io3hxHtbr4RuJinIr9Gm6q85pQp3+ZIDDp/jfLLRvyRllz5+Rav0T60CNk+6gJ2j5hDNU3NA+nuGuJEf9cKvG0oy6gJbs/v5iRqV6zkhXzBlBHtrsrgoDoM2x0usgyd3xyCf5bjrBx35Tj3i9+13vKsCdpjG8DlwXLTAiAlC5+RiRYQg9ECjKNTzujoNfky5R05v2GB99XwoGK4z3SN6LujOq+ilnnat8b4SfaeJuyQ3we+wk0hOONyUEdDtr7SKpahco6xtViGnn8xxdkLf4Sz1rpFP+HUxEAi381AGgvllzIxNqjeHw9v446xrjg2f/6EkiF56Gb0lqLfHSv+E2PwkS6SM7jonslF78nDd7SqRgfxWLh+iFb19JY09cJEu6D2jHTdb0qPn5x4++/r9vqmDZHU9ZPJ13PofeH1jFdZGunX+zQcriiP9IZm3+J/MF2f+I4cH4Kzn+h9afSnllLNb9D/ujTilCQBCUgceoGLpeEtWMAgWAIQQpeuY5SG0W4bwFYDeKxETrt2qkLOOc+bu349QJ//AdrmumJbSGrxTATu49gROI19H38YTfT2wB0+MTGMltyCleYC46NWBtwpNzRZS8O0pql/Rpp67pClbJeZIMYY++Gw/TMw91wMPbSn5+Hom0zCpq00xdALx/M8Z8l8L+xbbJIApGkYExfIaIs9puMAsyYk7+386po/Wtf8rJjXWqhaCiXAeIVA1kr2pvt/tNrYIxM4M0XXefmXcuEgu/sX1jy8ndkWAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">23eac19a048513107f44900677f11563</block>
+        <comment/>
+        <connected_to>5cdbaa10-66ac-44f2-ba66-067f0cfb0a89</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else If">666e5545c3e232002841b63b12d3ae99</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 07:39:56</sys_created_on>
+        <sys_id>e7eac19a048513107f44900677f11563</sys_id>
+        <sys_mod_count>4</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:55</sys_updated_on>
+        <ui_id>d6fcdd01-ece6-41c6-ae70-408ffa807862</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Uy27bMBD8lYBnW9DDdlzf0hYBCrQN4AS5NIGwIlc2UYpUScqOa/jfu9TDMeoELYqip960w33MLIfaM9P4uvHuzlw5J1eaLb48jpjUAaPvPdNQIVswbrSQXhrNRmwDqgnYfp8AnyKHdHwZJ5PxZI6T8XyS4fhSzFDMBfAixmiJ3FgROQ++cYfDQxPHmbDo0G5QUDshXa1gd/93u/K1VBT3gmqwpMOjZYv9T0d+V2OuoEBFw2+9lXpF5VJQVMZQJm94wrN0lqVxnM4nSTHLiiQVGSAklDcUvjvZzwsrC0MIckN7oh64pPGI4ZNHLYjzogTlcMQq0AK8sTu28LYhwCKIG612x4y11J66sZD75OR3DJ3iOGSWSMI4dqfHMO933MF8bSTHm7rl1iIeCtXXcKOaSn/uJITbwRIa5YfbIaRx1A/rQDrQ6DmVt2uzXQ4Dr6VuBfaHynBQxwg8raFoPLpwG6iwokZ5BXVNy8lrazayLSYuVbRSFESlMlsaGhwaAQ/EI9oRRNeEv2/he7AyqPhEbaiYbtDljltZD9ra4ezQbiX/1gQ+nb5eSd4tgxK6sisas8Ge9GF0/hLyFnh+Dm9RXEh3sXzV2ecJ/8Ck6UsmvfjYIudWHTS94tfkF37tkd8y7HT636+nfg00C3CS5+3fl9qF1//Hhn0MxuxGuM5DArl0xOQuYB+GP3w42NGtS34KbY39GjQ8Y4cfATm0FisGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">32f481de044513107f44900677f115e0</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 07:13:56</sys_created_on>
+        <sys_id>f6f481de044513107f44900677f115e0</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:55</sys_updated_on>
+        <ui_id>5cdbaa10-66ac-44f2-ba66-067f0cfb0a89</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Uy27bMBD8FYNnW9DLjuNbmiJAgbYBkiCXJhBW5MomSpGqSNlxDf97l3o4RmOjRZFjb+JwHzO7I+6YaVzVOPtgrqyVS80W357HTGqP0feOaSiRLRg3WkgnjWZjtgbVeGy3i4BPkUM8uQijdJLOMZ3M0wQnF2KGYi6A5yEGd8hNLQLrwDV2v39qwjARXCFoqZdUTkhbKdg+vm9VvpJK1NgLqqAmHQ5rttj9duW2FWYKclTU/N7VXboUdLqEaTGNwilP4lkSh2E8T6N8luRRLBLAdEZxQ+L10XxOjMw3IcgO5Ym65xKHY4YvDrVA6leAsjhmJWgBztRbtnB1Q0CNIG612h4iVlI7qsZ87IuVP9FXCkMfWSAJ49jdHo5ZP+MO5isjOd5WLbcWcZCrPocb1ZT6ayfBbwcLaJQbtkNIY6keVp60p9FzKu5XZnM3NLyRuhXYXyrDQR1O4GgMeePQ+m2gwpIKZSVUFQ0nq2qzlm0ycSmDpaJDUCizoabeoQFwTzygGUFwQ/jHFn6EWnoVX6gMJdMGbWZ5LatBW9uc7dupZD8az6fT1yvJumFQQJd2RW3W2JPej9/+CVkLvP4OH1CMpB1ZJ5UaXZ/197mw9zBsEUIRXfLotGEhOWXY0ecWeWvbQd8Z70Z/8G6P/JV5p9P/3j32rqeZg5U8a19iKudfgn8277M3adfCdh4SyKUlJg8e+zS89v5iS1uX/BjamPq71/CK7X8BU4VO7DcGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=09bc309e040513107f44900677f115e7"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=09bc309e040513107f44900677f115e7"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_09bc309e040513107f44900677f115e7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:38:35</sys_created_on>
+        <sys_id>30ec749e040513107f44900677f115ec</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:38:35</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_09bc309e040513107f44900677f115e7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:38:35</sys_created_on>
+        <sys_id>38ec749e040513107f44900677f115bb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:38:35</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_09bc309e040513107f44900677f115e7</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 06:38:35</sys_created_on>
+        <sys_id>4dec749e040513107f44900677f115f7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 06:38:35</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_09bc309e040513107f44900677f115e7"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_09bc309e040513107f44900677f115e7"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description/>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>bedsense_bed_turnaround</internal_name>
+        <label_cache>[{"name":"undefined","label":" - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record - Update Record","usedInstances":{},"attributes":{}},{"name":"1ac5eca2-7014-48e4-843e-7d6ed8dacb0e.status","label":"2 - Look Up Record➛Status","reference_display":"Status","type":"choice","base_type":"choice","choices":[{"label":"Error","value":"1","order":0.0},{"label":"Success","value":"0","order":1.0}],"usedInstances":{},"attributes":{"uiType":"choice","uiTypeLabel":"Choice","element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper","uiUniqueId":"5e478657-3a84-4a60-a92b-d3e80005ad34"}},{"name":"Updated_1.current.bed_number","label":"Trigger - Record Updated➛Bed Record➛Bed number","reference":"","reference_display":"Bed number","type":"string","base_type":"string","parent_table_name":"x_snc_bedsense_bed","column_name":"bed_number","choices":[{"order":0.0}],"usedInstances":{"92402b11-414f-4db4-a744-53e47b1adc16":["ah_subject"],"e620c08f-9f34-40a3-a7f7-750099ff4f06":["ah_subject"]}},{"name":"Updated_1.current.sys_id","label":"Trigger - Record Updated➛Bed Record➛Sys ID","reference":"","reference_display":"Sys ID","type":"GUID","base_type":"GUID","parent_table_name":"x_snc_bedsense_bed","column_name":"sys_id","choices":[{"order":0.0}],"usedInstances":{"1ac5eca2-7014-48e4-843e-7d6ed8dacb0e":[null,"conditions"]}},{"name":"1ac5eca2-7014-48e4-843e-7d6ed8dacb0e.Record.status","label":"2 - Look Up Record➛Bed Record➛Status","reference":"","reference_display":"Status","type":"choice","base_type":"choice","parent_table_name":"x_snc_bedsense_bed","column_name":"status","choices":[{"label":"-- None --","image":"","sequence":-1.0,"used":false,"reference":false,"rawLabel":"-- None --","selected":false,"missing":false,"value":""},{"image":"","sequence":0.0,"used":false,"label":"Available","reference":false,"rawLabel":"Available","selected":false,"missing":false,"value":"available","parameters":{"name":"x_snc_bedsense_bed","dependent_values":[""],"dependent_values_map":{"":"Available"}}},{"image":"","sequence":1.0,"used":false,"label":"Occupied","reference":false,"rawLabel":"Occupied","selected":false,"missing":false,"value":"occupied","parameters":{"name":"x_snc_bedsense_bed","dependent_values":[""],"dependent_values_map":{"":"Occupied"}}},{"image":"","sequence":2.0,"used":false,"label":"Cleaning","reference":false,"rawLabel":"Cleaning","selected":false,"missing":false,"value":"cleaning","parameters":{"name":"x_snc_bedsense_bed","dependent_values":[""],"dependent_values_map":{"":"Cleaning"}}},{"image":"","sequence":400.0,"used":false,"label":"Reserved","reference":false,"rawLabel":"Reserved","selected":false,"missing":false,"value":"reserved","parameters":{"name":"x_snc_bedsense_bed","dependent_values":[""],"dependent_values_map":{"":"Reserved"}}}],"usedInstances":{"21bd6166-c346-450f-a9cf-8ad1054b698c":["condition"],"5cdbaa10-66ac-44f2-ba66-067f0cfb0a89":["condition"],"d6fcdd01-ece6-41c6-ae70-408ffa807862":["condition"]}},{"name":"1ac5eca2-7014-48e4-843e-7d6ed8dacb0e.Record","label":"2 - Look Up Record➛Bed Record","reference":"x_snc_bedsense_bed","reference_display":"Bed","type":"reference","base_type":"reference","usedInstances":{"8cb55385-36c9-4acd-8895-c1405f28d77a":["record"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}}]</label_cache>
+        <master>true</master>
+        <name>BedSense Bed Turnaround</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="BedSense Bed Turnaround">09bc309e040513107f44900677f115e7</parent_flow>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:56</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>e6f79556040913107f44900677f1153a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:56</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=e6f79556040913107f44900677f1153a"/>
+    <sys_variable_value action="delete_multiple" query="document_key=e6f79556040913107f44900677f1153a"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=e6f79556040913107f44900677f1153a"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=e6f79556040913107f44900677f1153a^sys_idNOT IN2ef79556040913107f44900677f1153b"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>e6f79556040913107f44900677f1153a</id>
+        <name>BedSense Bed Turnaround</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:56</sys_created_on>
+        <sys_id>2ef79556040913107f44900677f1153b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:56</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=2ef79556040913107f44900677f1153b"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=e6f79556040913107f44900677f1153a^sys_idNOT IN2ef79556040913107f44900677f1153d,e6f79556040913107f44900677f1156b,eef79556040913107f44900677f11575"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,uiType=document_id,uiTypeLabel=Document ID</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent>table_name</dependent>
+        <dependent_on_field>table_name</dependent_on_field>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>current</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">document_id</internal_type>
+        <label>Record</label>
+        <mandatory>true</mandatory>
+        <max_length>200</max_length>
+        <model display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</model>
+        <model_id>e6f79556040913107f44900677f1153a</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e6f79556040913107f44900677f1153a</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:56</sys_created_on>
+        <sys_id>2ef79556040913107f44900677f1153d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:56</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>true</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=2ef79556040913107f44900677f1153d"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>child_label=FDChangeDetails,child_name=FDChangeDetails,child_type=object,child_type_label=Object,element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,pwd2droppable=true,uiType=array.object,uiTypeLabel=Array.Object</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>changed_fields</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="String">string</internal_type>
+        <label>Changed Fields</label>
+        <mandatory>false</mandatory>
+        <max_length>4000</max_length>
+        <model display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</model>
+        <model_id>e6f79556040913107f44900677f1153a</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e6f79556040913107f44900677f1153a</name>
+        <next_element/>
+        <order>100</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:56</sys_created_on>
+        <sys_id>e6f79556040913107f44900677f1156b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:56</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=e6f79556040913107f44900677f1156b"/>
+    <sys_hub_flow_input action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <array>false</array>
+        <array_denormalized>false</array_denormalized>
+        <attributes>element_mapping_provider=com.glide.flow_design.action.data.FlowDesignVariableMapper,test_input_hidden=true,uiType=table_name,uiTypeLabel=Table Name</attributes>
+        <audit>false</audit>
+        <calculation><![CDATA[(function calculatedFieldValue(current) {
+
+	// Add your code here
+	return '';  // return the calculated value
+
+})(current);]]></calculation>
+        <choice/>
+        <choice_field/>
+        <choice_table/>
+        <column_label/>
+        <comments/>
+        <create_roles/>
+        <default_value/>
+        <defaultsort/>
+        <delete_roles/>
+        <dependent/>
+        <dependent_on_field/>
+        <display>false</display>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <element>table_name</element>
+        <element_reference>false</element_reference>
+        <foreign_database/>
+        <formula/>
+        <function_definition/>
+        <function_field>false</function_field>
+        <help/>
+        <hint/>
+        <internal_type display_value="">table_name</internal_type>
+        <label>Table Name</label>
+        <mandatory>false</mandatory>
+        <max_length>200</max_length>
+        <model display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</model>
+        <model_id>e6f79556040913107f44900677f1153a</model_id>
+        <model_table>sys_hub_flow_snapshot</model_table>
+        <name>var__m_sys_hub_flow_input_e6f79556040913107f44900677f1153a</name>
+        <next_element/>
+        <order>101</order>
+        <primary>false</primary>
+        <read_only>false</read_only>
+        <read_only_option/>
+        <read_roles/>
+        <reference/>
+        <reference_cascade_rule/>
+        <reference_floats>false</reference_floats>
+        <reference_key/>
+        <reference_qual/>
+        <reference_qual_condition/>
+        <reference_type/>
+        <sizeclass/>
+        <spell_check>false</spell_check>
+        <staged>false</staged>
+        <sys_class_name>sys_hub_flow_input</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:56</sys_created_on>
+        <sys_id>eef79556040913107f44900677f11575</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:56</sys_updated_on>
+        <table_reference>false</table_reference>
+        <text_index>false</text_index>
+        <unique>false</unique>
+        <use_dependent_field>false</use_dependent_field>
+        <use_dynamic_default>false</use_dynamic_default>
+        <use_reference_qualifier>simple</use_reference_qualifier>
+        <virtual>false</virtual>
+        <virtual_type>script</virtual_type>
+        <widget/>
+        <write_roles/>
+        <xml_view>false</xml_view>
+    </sys_hub_flow_input>
+    <sys_hub_action_input_action_instance action="delete_multiple" query="action_input=eef79556040913107f44900677f11575"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=e6f79556040913107f44900677f1153a"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=e6f79556040913107f44900677f1153a"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=e6f79556040913107f44900677f1153a^sys_idNOT INbef79556040913107f44900677f1159a"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</flow>
+        <generation_source/>
+        <name>Updated</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_id>bef79556040913107f44900677f1159a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <trigger_definition display_value="Updated">bb695e60c31322002841b63b12d3aea5</trigger_definition>
+        <trigger_inputs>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</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>record_update</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=e6f79556040913107f44900677f1153a^sys_idNOT INb6f79556040913107f44900677f11597,36f79556040913107f44900677f11598,b2f79556040913107f44900677f11599,7af79556040913107f44900677f11599"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Record">9d09f99587003300663ca1bb36cb0ba3</action_type>
+        <action_type_parent display_value="Look Up Record">b93f42810b30030085c083eb37673a63</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>9d09f99587003300663ca1bb36cb0ba3</compiled_snapshot>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</flow>
+        <generation_source/>
+        <order>2</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_id>b6f79556040913107f44900677f11597</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <ui_id>1ac5eca2-7014-48e4-843e-7d6ed8dacb0e</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VX32/iOBD+V6I8UzYhQKBvd62QVtrdSttuX3ZXlhM7xTpjZ22nLUX87ztOHOAgBXKFU0/3BBmPPb++b8b+vvAZ8S/9AQnG2Xg8GMVBEEVBMBxGKQ6TJBqmSZAkod/xBZ5R0NRSGWTmOQXRI+bFSoZ1CiLCdM7x/N6tYM9I7wXk6ZRxoqjwL7//7Pg5VnCaocq/XGwtHesOxwnloHoLtr27yp8GF8ufS7AhWVp/f3Jbr2qhVMS6EnV8+myoIBR8yDDXtOPPsCDYSDVfSRTF5EbwtWDKhIHTfKv8rNkL2It6Vi+jEFVKq7XVJ3IpqsTZNTb41qgiNYVyqpWzGvKxWIW5SmRDzp37wbKz1n+x+nhbn9DNDeES8k1ohgturv6ZzbCtzZ61WQV4kxsmoep+ZOuCE16HL3kxE1+qWvorD+8bwFatXL+CuUJDsmluC2or5MqV3U7l09e6GhMmSr/cIpcp5qsvbIxiSWFsXhZ+RlDGKCeICc6EtQRls/ChnM7AAprhPGfiAeVKPrLyVIhl1n3g8NHNuHyyuWAPootTG3kXgIW7E5Bfl+J7rJjNwmc4BjZ3rMEpbHX2kE4Vyw16YuSBmrX1WotI84T5X03rDnGoLlQZnr/s+HqurzjWep1sgCn6VdgcVKl32UNlocotpRd/QASP1CXKYqCkbbiXtphsUbQq9AZedvtH685xhAt1Fm4sIr1k/ppXrnVUNS81/t4+JnbB+1It1PA+WQsZBadpIU0U36VgKwbuUstC7Q3MOiOBmhjbHvhVbg6hf7x3aI3XOGMZmkE+Wc4pUjQF7GiEFUWZLARBVXAbtLDJzpjSxinv0uQrhdILTwKmPDOlXqntrbRbUuhwHDWFPmZeHYizpj0IxCsD8VaBtAu7zcjun4xv/RPxbT0OJ5jxshra0HyjnFQpqV4Z2wcKuQcRR870I50KT+rU24d+EwUah/8BX098JThP4zr9YE4pTvo9PIyjMAyCMCBxMIrjcDRMsiGO+9maowhpkcJdAk7OACpwPKqhUdc52O0/1YWibaM5wqsagtdS/CiCoBcbz7oF9fVqtw477hpKIiWnWGx1lDuYCB8mzn+H18G76yr/yhR/KxsKdred6UrUmOtzDf2CfRPsV0E/WoiNaNAbhSS9GMVhfNHPyPBiTPDgAo+TQRwRmvazc1yEyWDvLXTjKpBKQZiNS2++m+YaMWIBH5HF4lsOIVOCwm5aKKiJ6Vbry+UuEVvsbMfVIyKquXq1GVJTmPWA35Z9ajqgHkgnpGTwXyLlu7xan+kGTfbePHF/jafquDVjnsvun1CiqYD8wZ9dbvxJ29+Fj/Cohv2dc2nLQwf28rPpFVlu23pFBv/PV+T7vI2BQ4wDQlBVQi0LVabyEaW80OWCwkK758vpZsnP3xiWDN+cFQAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=b6f79556040913107f44900677f11597"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</flow>
+        <generation_source/>
+        <order>4</order>
+        <parent_ui_id>5cdbaa10-66ac-44f2-ba66-067f0cfb0a89</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_id>36f79556040913107f44900677f11598</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <ui_id>9f94c0db-0340-4782-bcec-1eb7de277d15</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1TTW/iMBD9K8hnQAlJKeW2W1RppW4rtRWXtoom9kAtOU7Wdigs4r/vJHGApR+iUg9baTllPv3eY979mknBxixGEYRn4ZBHYRQNgmAwisN0GKXhQESAGLIu05AhdRrkuREUL0CVVWK9DoGfIIdB7zQI4148wrg3iiPsnYohipEAngbYv6nnNhuaFNIWClZTv4Ay/EkqYVCz8f1jlxVg6C2Hho3XB6VjwSpIUVHrTYv2EL1bFVUscl5mqF0i2+Sln5z4SufHhCo0VMEJgy7DpUMtkIDMQFnssgy0AJebFRs7U1LCIIhrrVbbjiepXUM0g6WVv+nlOKj6ZkjMuBdhGyZeoCY9m4CDW9rMXWm2euWSo200ETiDUrnz/VzTcF04metmxEGq2ulclZm+ahRh2wV7/0dpCQQWFc8KeUNrdvuUP9+0IC+kriXxFFXOQW0jcM7ItHQVnDVDhbXGGRSF1POkMPlC1sMEJevPFQX9mcqf6U0r57oPvMLdJ1Whf0H5SZ2egpEViZ+0hoY3XWZX9lyBtTsqpGHyq6yQNMQ8haRWoZYgqS+hGuZGFu4bPbVAD3zT9XYIBu9eGO4OqnaB3bODdeBK+1AGQSRgAVLVur84+rfaPuaEI3C2TriQqIR9Bbh3gsOM8DlMGiJ/m+HOFztTX9z64dMMEQ6D+vffFv+uLdKT986Nn+2ua2/nzhrLxGqepCgsalKSPl764nud/JgLjoDVuuDO2+w1mK0RDnOX+7Odq6bgDXDyafc/+kqX72l8+dN/6+Af/wBXAOBHGAkAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=36f79556040913107f44900677f11598"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</flow>
+        <generation_source/>
+        <order>5</order>
+        <parent_ui_id>5cdbaa10-66ac-44f2-ba66-067f0cfb0a89</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_id>b2f79556040913107f44900677f11599</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <ui_id>92402b11-414f-4db4-a744-53e47b1adc16</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Y227bOBD9FYLPhle+x3naNkawAdIWaNzuQxAIFElZ3KVELUXZ9Rr59x1KlCVf4NgbB00BvxjmkNScGZ4zI+pxhQXD13gwvvKGQdgnI6/X7XneVXc8Dnrj0Lsajb0OI7iFExJzWEki3ygYzonM7Tgjc2G0mBNj4lwn4vdZTIRsUxXDIiayVJLl92PW0khIpnmCrx+fWjglGvwZrvH1amvqWMCSBFzC0qnaRW+WaQEI0CQzN7536x8qo9LM+u+1MP9heMI4OA6JzHgLxyRhxCi9xNdG52DQnLAviVw2VvzIxL/g5MrzPDsfcoiAWq+4MfRdikpzOCGGgP+cmly7pTRSgvKsjJ3xkOTS3DRt5YIvqREqKbcYEshqt5J5nHwuo8frB1QnApY8AxA8tfElZg0/fIjU4muF8lYkRSrcpFSUyPUITlOLIDcWzwpzyWN4kB+TNIU0+qlWc1FsBixxeyZh0A6lWoDTTMySNqEWeBvSSdq3YJ8U5u9ECxvFJ3gMbLbApYhFQQhsU46fWzhbZjeSZFkdHuTV/ye34MpgXVh+mRm7hWqRmg/gc85dBM8tJwJvOAyCYTAY9WpOjWnIRkE4JCPaq2m0IAAkJvpvn1sGN+TQ2WV9gfZUfh+BpeL3XUJlzjj6swJ1CKcjfqCU5CTZYv4UkP52a3NSs797mP3OskP/SFgy4ZKVyCgE5yiXiKA1JGs0EUcFMvhHDBIZyuC02miqkHBRNXa00FLlKM4zA8sMzBiiZ/BHcwpg27ghuv77lZyjg7NO9nLll9Dk+QXYYYeKOh9u1PGA0obudmV3suSO8F5J7uPNzR4spzSVwf+T1aWr/HJdpX+QVpTVRCrr2HlJfYT39XtSWU2/Vii2UTl6M0Xz4iwE2+L4xM2gu0lNdO9V/eNDlikqoAFkjV6xECaC6r+n7Pe6m5qAJiIKAu7Xxl09/Q40Ur5IniCR8IETTaNbwaU96iSPg4LUm9Kh0Oi1v0Va12feS2Mo0uYXhHtBTeQgn8PuZllWbHleOR3hft0jSuc7aJyMIhPLLf38Mf10Xwtn9MoOMRwMesNLi3h1i0gXrMu0SlMX2xu1ic7hC22/plJDLOd9/3kZQd0qbC72I3L83rHdN/eiz+WE43rnRK6XpdL1iCk0ho2bADIOXuNt6SKEVwtBZH5JYBdb4fwNlDA4/B5ON4pqlgd/cWoaSvjIGXoM4KfshygVUj7Zq6VthAkCViFLpOVq9S2FkDnzO22aa20vnrDNL7c9P+8q6oxPPvFj18sZqZT5sM7HvhydckMZXj57/XTRnV9c7GCR594Gcc59wz7CecXjrQv2yffr/uV+/fPp+6b366f/AIqhWHG8GAAA</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=b2f79556040913107f44900677f11599"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Update Record">f9d01dd2c31332002841b63b12d3aea1</action_type>
+        <action_type_parent display_value="Update Record">baf174c8c3c232002841b63b12d3aee4</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>f9d01dd2c31332002841b63b12d3aea1</compiled_snapshot>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</flow>
+        <generation_source/>
+        <order>7</order>
+        <parent_ui_id>d6fcdd01-ece6-41c6-ae70-408ffa807862</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_id>7af79556040913107f44900677f11599</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <ui_id>8cb55385-36c9-4acd-8895-c1405f28d77a</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VVXU/bMBT9K5Wf2yhpQil926iQJjGQYOoLQ9GNfdtacpzMdoCu6n/fTeKkFTBWJF7Q8hTfL59zcuzcbZkUbMYSFGF0Fk14HMXxOAzH0yTKJnEWjUUMiBEbMg05UqVBXhhB6wdQVR3YbiPgJ8hhPDoNo2SUTDEZTZMYR6digmIqgGchBjdN325HnULaUsFm4QdQhK+lEgY1m93dD1kJhvZyaNhs+yx1LFgFGSoqvenQPkfvNmW9FgWvctQulV3w0nfOfWbwbU4ZaqrhROGQ4ZNDLZCALEFZHLIctABXmA2bOVNRwCCIa602fcVaatcSzeHJyt+0cxLWdUskZtyL0C9TL1AbXs7BwS1N5q4yvV6F5GhbTQQuoVLu/DDWFlyXTha6bXGQqa67UFWur1pFWD/g4HtUlkBgWfOskbe0lrfr4vGmA3khdSOJp6gKDqpfgXNGZpWr4WwZKmw0zqEspV6lpSkeZNNMUPJgpWgRLFXxSHtaudIB8Bp3QKpCcEHxeRNegJE1ie80hpp3Q2Y39lyBtXsqpGH6q6qRtMQ8hbRRoZEgbZxQN3MjS/eFtnpAD3w39MchO3nLYfxsb6iDmfsj8ZRazdMMhUVNStLLS9d/bYLvM/4RsDrj/2g+9+swvfdfxC4PewdXbcI7/+TDnD/9TM73ND699f9l+HD85pV64KTG4/bA7NaBq+zPKgxjuk15VcrX7P6Xqvf5/wiUnf8vJCphX4HdmR9zgucwbWk8OwA+OVj4ZH/9f9gpiCZh83yis/Df/AXu/wBWvGvWFgkAAA==</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=7af79556040913107f44900677f11599"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=e6f79556040913107f44900677f1153a"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=e6f79556040913107f44900677f1153a^sys_idNOT INe2f79556040913107f44900677f11586,aef79556040913107f44900677f11587,b6f79556040913107f44900677f11589"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">2d6eb852044513107f44900677f11593</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Wait for a duration of time">fdb2541473031300b61e66476bf6a70e</logic_definition>
+        <order>1</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_id>e2f79556040913107f44900677f11586</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <ui_id>82b103d3-9869-466e-8a28-d25f78d15a7f</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Z32/bOAz+Vww/53KWnThN3ob2CgzYboc22MswGLJMJ8IU2yfLbXNF//ejbPlX4qxLlw0pNqAPNkWTH8mPpII+2mmhskLly/RNnvNVYi8+fR7ZPNEyfH60E7oBe2ErvgEZSBBU8TsIokLiQ5oEaQb4lEp7ZN9RUWhVGivQ7xHPM0G3H3fEbM1FJMF4yqhEB/pk8bhzxCP8KmJ0QpzpZOY5HvEcJ/QJ+P5k5oexT2eujwYFDUGg6lJDtGqIVg3R6kD89mDUNtOabJ1yBub9nXF0WQtTGWngCGtkw4OCJALEHFORw8je0CTSxraNRAKNPiSiFax5otCerZUfcv4fepw4Wi8GzAKD6qx5DUxGK3F8RRW9VbJgqpBGtYJbFa5OS5333fIY8M7TqNUNIU4ldJQbgdEmT1iYCGJaCHV5vDNylDNXO6tC+pDpAqGOp2tBQ1EHnIpik/xdldVuoO1yzoivhhlZ5JhayHT5dD0wpVib+Had3t/Uqb/mSQnJFE6kjIrmjSoleVgonYtHGwRs0E6woVnGk1WQyfSOlx8j2s14JfBlHIv0Hn3qjhtTpmMbI1no+BrlV6X4I5Vcx/kezZgYKoRsG9QJ22NwX81wuCXi08jOt/mloHnepgzpFfxb6HDszucqKNPdtEZpS3/PJM/UG6bdmgTomvYaq4OmRkrmM+cPh+Cf5TgLx104zv6EcK33PCnTeOyUgJhMpowcmBIhdKbEVQvuEGiTt7JSu/J3+2Zqtp7hFBhq1v2eOqql9vvFhHF2DcPzoGKria10/oIeeJ72/S5pWQ8PmeCMq15/9jn/l1GxOirHcX8yn3nTi0Pcv5gOcN9aVjgPwD9m95EzZH27Yoay+7XiDO3Em90LRcfG0AAeWnX/gGTIJ7oatJI1pwN23Gc27gtDJCcI0T1RiN537/nBRhvc+UPpehXz7EfMrUP3YEQC+qxTwP3JdfSgIrE7jQ5e5WfeV67yiMcygL4den+NozzoHDR7HOV/Liu5oePkDEfaT1nk33nxHd63o1/6QtyZexVjy1/WP6jBwphEPvFJOPN8FxvMmzCfgT8HIITOXafTYJ1pXeKySlxDjfZ8BC/ts1NeHUpbr6bRznPD/Mwbc0WlnK0hKsSJ2yAOp1P8OXhgz/hu/0KM+bPUGqw4FZgY/dZBdQitoXxLuD7ZbzpyQ/bpCcnuuX2us03SBTfE+9v2+FXyP74FKtn6moPQJS7r8trvXe1kPS3/LxzP85w5m3qzZg1EEUAcz0LiAhlcA7tk74EzdEcmwgrkDtnfNtLfc/0XneufNX8rn02uGc8R2lLL3tb/TdAHW6QZZ13RfSq/6KBa2dP/9MWqfZcYAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">32f481de044513107f44900677f115e0</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="If">af4e1945c3e232002841b63b12d3ae3e</logic_definition>
+        <order>3</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_id>aef79556040913107f44900677f11587</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <ui_id>5cdbaa10-66ac-44f2-ba66-067f0cfb0a89</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8FYNnW5As23F8Sx0EKNA2QBLk0gbCilzFRGlS5cOOa/jfu9TDCZoEbdAcexOH+5gZ7Up7ZoKvg3c35sw5ea/Z4uvdkEkdMXreMw1rZAvGjRbSS6PZkG1AhYjt9xnwKXIYj07SbDKazHEymk9yHJ2IGYq5AF6mmFwhN1YkzoMP7nD4FtI0F1whaKnvqZyQrlawu33fqnwllbDYCarBkg6Pli32v11JQU1PYVpNs3TK8/EsH6fpeD7JylleZmORA05mVFBBiYpCl0+ceMEcv6sj5LxtecTzpy71ugeJeaQyTocMHzxqgUSiAuVwyNagBXhjd2zhbSDAIohLrXbHiJXUnqqxGPvg5E+MldI0RlZIuji2t8dj0VncwtU5eCAqgftgu1C+MpKjax0RWEFQfvkUawMu60Zlk+KhVH22UWGtv7RmsGOB/o0SEhyRwDoqjdw7IdX1ymyvepYXUjeudJfKcFDHE3jyrgw+8tkzVLimQsUa6pocLWprNrJJJi7r5F7RIamU2VLTONUJ8Eg8IWMhuSD8vIFvwcqo4jOVoWSaBVc4bmXda2uas8OQuZ1bKnDuUSOZW/wIkWGruNNWtPbElKbQGTXeYCfjMHy+T0UDPC7VBxQD6QbOS6UGy1e35LWwt419lUKVnfLs5bGH/KWxH7TT/Hz4eyVv2YDsDxvQIX+1AtPp/w345w2INEtwkhfNP4DKxY/QO67AXRz1tunRbC4dcbuJ2Mf+zxMvdjRRkj+FtsZ+j6oescMvU8cKAsMGAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">23eac19a048513107f44900677f11563</block>
+        <comment/>
+        <connected_to>5cdbaa10-66ac-44f2-ba66-067f0cfb0a89</connected_to>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="BedSense Bed Turnaround">e6f79556040913107f44900677f1153a</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="Else If">666e5545c3e232002841b63b12d3ae99</logic_definition>
+        <order>6</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_id>b6f79556040913107f44900677f11589</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <ui_id>d6fcdd01-ece6-41c6-ae70-408ffa807862</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+1Vy27bMBD8lYBnW5DkR1zfUgcBCrQN4AS5NIGwIlc2UVpU+bDjGv73LvWwjTpFW9TH3sTh7nJmNJR2THtXeWcf9Y21clGy6ZeXHpNlwOh5x0pYIZsyrkshndQl67E1KB+w3S4BPkIOaf86Tob94QSH/clwgP1rMUYxEcDzGKM5cm1EZB04b/f7Zx/HA2HQolmjoHFC2krB9umyU/lSKlq3giowpMOhYdPdT1tS0KFFDEXyjid8kI4HaRynk2GSjwd5kooBICQ0UEGOikpnJ068YY7bVgGyzshy0a4/tq0PHUjMA5U07jF8dVgKojwtQFnssRWUApw2WzZ1xhNgEMR9qbaHiqUsHU1jofbVyu8YJsVxqCyQdHFsdg/LrLW4gYtbcEBUPHfetKV8qSVH2zgisACv3OwUawruq1pl3eIgV123Vn5Vfm7MYIcB3RslxFsigVVQGri3QoqHpd7MO5Z3sqxdaTeV5qAOK3DkXe5d4LNjqHBFg7IVVBU5mlVGr2XdTFxW0ULRIiqU3tChIdUR8EA8ImMhuiP8toafwMig4hONoWbKgs0sN7LqtNWHs32P2a2dKbD2qJHMzb75wLBR3GrLGntCSz3ohg5eYytj3zu/T1kNHC/VexRX0l7Nf3k/zgsuGvX0rahfNQk+D3zH/m9Sn/wm9S3yR7Efjf6n/p9TH2jmYCXP6u8+jQsfngvG/iXEuzn0YDaXlrg9BuxD97cJG1tKlOSn0Eabr0HVEdv/AGv6nki3BgAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=e6f79556040913107f44900677f1153a"/>
+    <sys_hub_flow_variable action="delete_multiple" query="model=e6f79556040913107f44900677f1153a"/>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>current</element>
+        <help/>
+        <hint/>
+        <label>Record</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e6f79556040913107f44900677f1153a</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:56</sys_created_on>
+        <sys_id>22f79556040913107f44900677f11567</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:56</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>changed_fields</element>
+        <help/>
+        <hint/>
+        <label>Changed Fields</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e6f79556040913107f44900677f1153a</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:56</sys_created_on>
+        <sys_id>2af79556040913107f44900677f11571</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:56</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_documentation action="INSERT_OR_UPDATE">
+        <element>table_name</element>
+        <help/>
+        <hint/>
+        <label>Table Name</label>
+        <language>en</language>
+        <name>var__m_sys_hub_flow_input_e6f79556040913107f44900677f1153a</name>
+        <plural/>
+        <sys_class_name>sys_documentation</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:56</sys_created_on>
+        <sys_id>2ef79556040913107f44900677f1157b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:56</sys_updated_on>
+        <url/>
+        <url_target/>
+    </sys_documentation>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_e6f79556040913107f44900677f1153a"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_e6f79556040913107f44900677f1153a"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>09bc309e040513107f44900677f115e7</sys_id>
+        <latest_snapshot>e6f79556040913107f44900677f1153a</latest_snapshot>
+        <compiler_build>glide-australia-02-11-2026__patch3-hotfix1-06-18-2026_06-19-2026_0938.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=09bc309e040513107f44900677f115e7^sys_idNOT IN3af79556040913107f44900677f115e3"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.OncePerUniqueChange</binding_strategy>
+        <plan>{"@class":"com.snc.process_flow.engine.serialization.plan_data.ChunkingPlanData","chunk_data":{"table":"sys_flow_trigger_plan","id":"3af79556040913107f44900677f115e3","name":"plan","plan_signature":null},"plan_data":"CHUNKING_PLAN"}</plan>
+        <plan_id>09bc309e040513107f44900677f115e7</plan_id>
+        <snapshot>d6645ade048553107f44900677f115da</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-11 08:36:57</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>3af79556040913107f44900677f115e3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-11 08:36:57</sys_updated_on>
+        <trigger display_value="">36f79556040913107f44900677f115e1</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=09bc309e040513107f44900677f115e7"/>
+</record_update>

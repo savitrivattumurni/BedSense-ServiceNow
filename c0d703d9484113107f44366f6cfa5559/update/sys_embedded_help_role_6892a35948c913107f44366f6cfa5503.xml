@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>1000</order>
+        <role display_value="x_snc_bedsense.admission_user" name="x_snc_bedsense.admission_user">e492a35948c913107f44366f6cfa5500</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-08 16:08:33</sys_created_on>
+        <sys_id>6892a35948c913107f44366f6cfa5503</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>e492a35948c913107f44366f6cfa5500</sys_name>
+        <sys_package display_value="BedSense" source="x_snc_bedsense">c0d703d9484113107f44366f6cfa5559</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="BedSense">c0d703d9484113107f44366f6cfa5559</sys_scope>
+        <sys_update_name>sys_embedded_help_role_6892a35948c913107f44366f6cfa5503</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-08 16:08:33</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>

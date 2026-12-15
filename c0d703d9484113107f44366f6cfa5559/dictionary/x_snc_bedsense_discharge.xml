@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="727ecb66594153107f44d8e07cad3dec" label="Discharge" max_length="40" name="x_snc_bedsense_discharge" type="collection">
+        <element label="Admission" max_length="32" name="admission" reference="x_snc_bedsense_admission" type="reference"/>
+        <element label="Discharged by" max_length="32" name="discharged_by" reference="sys_user" type="reference"/>
+        <element label="Discharge reason" max_length="255" name="discharge_reason" type="string"/>
+        <element label="Discharge date" mandatory="true" max_length="40" name="discharge_date" type="glide_date_time"/>
+        <element label="Discharged bed" max_length="32" name="discharged_bed" reference="x_snc_bedsense_bed" type="reference"/>
+        <element label="Discharged ward" max_length="32" name="discharged_ward" reference="x_snc_bedsense_ward" type="reference"/>
+        <element attributes="ignore_filter_on_new=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Patient name" max_length="100" name="patient_name" type="string"/>
+        <index name="index">
+            <element name="discharged_ward"/>
+        </index>
+        <index name="index2">
+            <element name="discharged_bed"/>
+        </index>
+        <index name="index3">
+            <element name="admission"/>
+        </index>
+        <index name="index4">
+            <element name="discharged_by"/>
+        </index>
+    </element>
+</database>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="78ebe31d480d13107f44366f6cfa55fc" label="AI Decision Log" max_length="40" name="x_snc_bedsense_ai_decision_log" type="collection">
+        <element label="Admission" max_length="32" name="admission" reference="x_snc_bedsense_admission" type="reference"/>
+        <element label="Bed" max_length="32" name="bed" reference="x_snc_bedsense_bed" type="reference"/>
+        <element label="Override reason" max_length="255" name="override_reason" type="string"/>
+        <element choice="1" label="Decision" max_length="40" name="decision" type="choice">
+            <choice/>
+        </element>
+        <element label="Reason" max_length="500" name="reason" type="string"/>
+        <element label="Decided by" max_length="32" name="decided_by" reference="sys_user" type="reference"/>
+        <element label="Rank" max_length="40" name="rank" type="integer"/>
+        <element label="Score" max_length="40" name="score" type="integer"/>
+        <index name="index">
+            <element name="bed"/>
+        </index>
+        <index name="index2">
+            <element name="admission"/>
+        </index>
+        <index name="index3">
+            <element name="decided_by"/>
+        </index>
+    </element>
+</database>
